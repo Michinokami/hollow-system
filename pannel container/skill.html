@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Section</title>
+  <link rel="stylesheet" href="../dashboard.css" />
+  <link rel="stylesheet" href="section.css" />
+  <style>
+    .phys-header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(15,8,35,0.8);
+      border: 1px solid rgba(167,139,250,0.45);
+      border-radius: var(--radius); padding: 14px 16px;
+      box-shadow: 0 0 18px rgba(167,139,250,0.1);
+    }
+    .phys-header-left { display: flex; align-items: center; gap: 10px; }
+    .phys-header-icon  { font-size: 1.8rem; filter: drop-shadow(0 0 8px rgba(167,139,250,0.5)); }
+    .phys-header-title { font-size: 1rem; font-weight: 900; color: #a78bfa; letter-spacing: 0.1em; text-transform: uppercase; }
+    .phys-header-sub   { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+    .phys-overall-lv {
+      display: flex; flex-direction: column; align-items: center;
+      background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3);
+      border-radius: 10px; padding: 8px 16px;
+    }
+    .phys-overall-num   { font-size: 2rem; font-weight: 900; color: #a78bfa; line-height: 1; text-shadow: 0 0 14px rgba(167,139,250,0.5); }
+    .phys-overall-label { font-size: 0.52rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+
+    .stat-group {
+      background: rgba(15,8,35,0.72);
+      border: 1px solid rgba(167,139,250,0.2);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .stat-group-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(167,139,250,0.06);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+      cursor: pointer; user-select: none;
+    }
+    .stat-group-header:hover { background: rgba(167,139,250,0.1); }
+    .stat-group-left  { display: flex; align-items: center; gap: 8px; }
+    .stat-group-icon  { font-size: 1.1rem; }
+    .stat-group-name  { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .stat-group-lv    { font-size: 0.72rem; color: #a78bfa; font-weight: 700; }
+    .stat-group-right { display: flex; align-items: center; gap: 10px; }
+    .stat-group-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.3s; }
+    .stat-group-chevron.open { transform: rotate(180deg); }
+
+    .stat-group-body { overflow: hidden; max-height: 0; transition: max-height 0.35s ease, opacity 0.3s ease; opacity: 0; }
+    .stat-group-body.open { max-height: 400px; opacity: 1; }
+
+    .stat-lv-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-bottom: 1px solid rgba(167,139,250,0.1);
+    }
+    .stat-lv-bar-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .stat-lv-bar-info { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
+    .stat-lv-bar-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
+    .stat-lv-bar-fill  { height: 100%; width: 0%; background: #a78bfa; border-radius: 50px; box-shadow: 0 0 6px rgba(167,139,250,0.5); transition: width 0.4s ease; }
+    .stat-lv-up-btn {
+      background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.4);
+      border-radius: 7px; color: #c4b5fd; font-size: 0.7rem; font-weight: 700;
+      padding: 5px 12px; cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+    }
+    .stat-lv-up-btn:hover:not(:disabled) { background: rgba(167,139,250,0.28); transform: translateY(-1px); }
+    .stat-lv-up-btn:active { transform: scale(0.93); }
+    .stat-lv-up-btn:disabled { opacity: 0.28; cursor: not-allowed; transform: none; }
+
+    .sub-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(167,139,250,0.08); }
+    .sub-stats.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .sub-stats.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .sub-stat {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: rgba(15,8,35,0.6);
+      flex-wrap: wrap; gap: 4px;
+    }
+    .sub-stat-name { font-size: 0.72rem; color: var(--muted); }
+    .sub-stat-val  { font-size: 0.9rem; font-weight: 800; color: #a78bfa; }
+    .sub-stat-right { display: flex; align-items: center; gap: 8px; }
+    .sub-lv-up-btn {
+      background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.35);
+      border-radius: 6px; color: #c4b5fd; font-size: 0.6rem; font-weight: 700;
+      padding: 3px 8px; cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+    }
+    .sub-lv-up-btn:hover:not(:disabled) { background: rgba(167,139,250,0.25); transform: translateY(-1px); }
+    .sub-lv-up-btn:active { transform: scale(0.93); }
+    .sub-lv-up-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+    .sub-stat-cost { font-size: 0.58rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="card" id="card">
+    <div class="bg-scene"></div><div class="bg-rune"></div><div class="bg-vignette"></div>
+    <div class="lightning l1"></div><div class="lightning l2"></div>
+    <div class="border-frame">
+      <div class="corner-gem gem-tl"></div><div class="corner-gem gem-tr"></div>
+      <div class="corner-gem gem-bl"></div><div class="corner-gem gem-br"></div>
+      <div class="edge-gem edge-top"></div><div class="edge-gem edge-bot"></div>
+    </div>
+
+    <div class="sec-content">
+      <div class="sec-header">
+        <a class="sec-back" href="status.html">← Back</a>
+        <h1 class="sec-title">SKILL SECTION</h1>
+        <span class="sec-title-sub">Abilities</span>
+      </div>
+
+      <!-- SP Balance -->
+      <div class="sec-balance" style="border-color:rgba(167,139,250,0.4)">
+        <div class="sec-balance-left">
+          <span class="sec-balance-icon">✨</span>
+          <div>
+            <div class="sec-balance-label">Skill Points</div>
+            <div class="sec-balance-val" id="sp-balance" style="color:#a78bfa">0</div>
+          </div>
+        </div>
+        <span class="sec-balance-tag">SP available</span>
+      </div>
+
+      <!-- ABILITY STAT overall -->
+      <div class="phys-header">
+        <div class="phys-header-left">
+          <span class="phys-header-icon">🌟</span>
+          <div>
+            <div class="phys-header-title">ABILITY STAT</div>
+            <div class="phys-header-sub">Overall main level</div>
+          </div>
+        </div>
+        <div class="phys-overall-lv">
+          <span class="phys-overall-num" id="abil-lv">0</span>
+          <span class="phys-overall-label">Level</span>
+        </div>
+      </div>
+
+      <!-- Nature -->
+      <div class="stat-group">
+        <div class="stat-group-header" onclick="toggleGroup('nat')">
+          <div class="stat-group-left"><span class="stat-group-icon">🌿</span><span class="stat-group-name">Nat</span></div>
+          <div class="stat-group-right"><span class="stat-group-lv" id="nat-lv-badge">Lv 0</span><span class="stat-group-chevron" id="chev-nat">▾</span></div>
+        </div>
+        <div class="stat-group-body" id="body-nat">
+          <div class="stat-lv-row">
+            <div class="stat-lv-bar-wrap">
+              <div class="stat-lv-bar-info"><span id="nat-cost-label">Avg of subs</span><span id="nat-pct">0</span></div>
+              <div class="stat-lv-bar-track"><div class="stat-lv-bar-fill" id="nat-bar"></div></div>
+            </div>
+          </div>
+          <div class="sub-stats cols-2">
+            <div class="sub-stat">
+              <span class="sub-stat-name">Light</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-light">0</span>
+                <span class="sub-stat-cost" id="sub-light-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-light-btn" data-sub="light">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Dark</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-dark">0</span>
+                <span class="sub-stat-cost" id="sub-dark-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-dark-btn" data-sub="dark">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Space</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-space">0</span>
+                <span class="sub-stat-cost" id="sub-space-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-space-btn" data-sub="space">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Time</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-time">0</span>
+                <span class="sub-stat-cost" id="sub-time-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-time-btn" data-sub="time">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Element -->
+      <div class="stat-group">
+        <div class="stat-group-header" onclick="toggleGroup('elem')">
+          <div class="stat-group-left"><span class="stat-group-icon">🔥</span><span class="stat-group-name">Element</span></div>
+          <div class="stat-group-right"><span class="stat-group-lv" id="elem-lv-badge">Lv 0</span><span class="stat-group-chevron" id="chev-elem">▾</span></div>
+        </div>
+        <div class="stat-group-body" id="body-elem">
+          <div class="stat-lv-row">
+            <div class="stat-lv-bar-wrap">
+              <div class="stat-lv-bar-info"><span id="elem-cost-label">Avg of subs</span><span id="elem-pct">0</span></div>
+              <div class="stat-lv-bar-track"><div class="stat-lv-bar-fill" id="elem-bar"></div></div>
+            </div>
+          </div>
+          <div class="sub-stats cols-2">
+            <div class="sub-stat">
+              <span class="sub-stat-name">Fire</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-fire">0</span>
+                <span class="sub-stat-cost" id="sub-fire-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-fire-btn" data-sub="fire">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Water</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-water">0</span>
+                <span class="sub-stat-cost" id="sub-water-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-water-btn" data-sub="water">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Earth</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-earth">0</span>
+                <span class="sub-stat-cost" id="sub-earth-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-earth-btn" data-sub="earth">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Air</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-air">0</span>
+                <span class="sub-stat-cost" id="sub-air-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-air-btn" data-sub="air">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Gold</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-gold">0</span>
+                <span class="sub-stat-cost" id="sub-gold-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-gold-btn" data-sub="gold">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Wood</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-wood">0</span>
+                <span class="sub-stat-cost" id="sub-wood-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-wood-btn" data-sub="wood">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Martial Arts -->
+      <div class="stat-group">
+        <div class="stat-group-header" onclick="toggleGroup('mart')">
+          <div class="stat-group-left"><span class="stat-group-icon">🥋</span><span class="stat-group-name">Martial Arts</span></div>
+          <div class="stat-group-right"><span class="stat-group-lv" id="mart-lv-badge">Lv 0</span><span class="stat-group-chevron" id="chev-mart">▾</span></div>
+        </div>
+        <div class="stat-group-body" id="body-mart">
+          <div class="stat-lv-row">
+            <div class="stat-lv-bar-wrap">
+              <div class="stat-lv-bar-info"><span id="mart-cost-label">Avg of subs</span><span id="mart-pct">0</span></div>
+              <div class="stat-lv-bar-track"><div class="stat-lv-bar-fill" id="mart-bar"></div></div>
+            </div>
+          </div>
+          <div class="sub-stats cols-2">
+            <div class="sub-stat">
+              <span class="sub-stat-name">Combat</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-combat">0</span>
+                <span class="sub-stat-cost" id="sub-combat-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-combat-btn" data-sub="combat">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Close-Range</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-closeR">0</span>
+                <span class="sub-stat-cost" id="sub-closeR-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-closeR-btn" data-sub="closeR">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Mid-Range</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-midR">0</span>
+                <span class="sub-stat-cost" id="sub-midR-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-midR-btn" data-sub="midR">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Far-Range</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-farR">0</span>
+                <span class="sub-stat-cost" id="sub-farR-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-farR-btn" data-sub="farR">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Others -->
+      <div class="stat-group">
+        <div class="stat-group-header" onclick="toggleGroup('oth')">
+          <div class="stat-group-left"><span class="stat-group-icon">🔮</span><span class="stat-group-name">Others</span></div>
+          <div class="stat-group-right"><span class="stat-group-lv" id="oth-lv-badge">Lv 0</span><span class="stat-group-chevron" id="chev-oth">▾</span></div>
+        </div>
+        <div class="stat-group-body" id="body-oth">
+          <div class="stat-lv-row">
+            <div class="stat-lv-bar-wrap">
+              <div class="stat-lv-bar-info"><span id="oth-cost-label">Avg of subs</span><span id="oth-pct">0</span></div>
+              <div class="stat-lv-bar-track"><div class="stat-lv-bar-fill" id="oth-bar"></div></div>
+            </div>
+          </div>
+          <div class="sub-stats cols-2">
+            <div class="sub-stat">
+              <span class="sub-stat-name">Spirit-Magic</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-spiritMag">0</span>
+                <span class="sub-stat-cost" id="sub-spiritMag-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-spiritMag-btn" data-sub="spiritMag">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Summoner</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-summoner">0</span>
+                <span class="sub-stat-cost" id="sub-summoner-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-summoner-btn" data-sub="summoner">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Special</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-special">0</span>
+                <span class="sub-stat-cost" id="sub-special-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-special-btn" data-sub="special">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Craft -->
+      <div class="stat-group">
+        <div class="stat-group-header" onclick="toggleGroup('craft')">
+          <div class="stat-group-left"><span class="stat-group-icon">⚒️</span><span class="stat-group-name">Craft</span></div>
+          <div class="stat-group-right"><span class="stat-group-lv" id="craft-lv-badge">Lv 0</span><span class="stat-group-chevron" id="chev-craft">▾</span></div>
+        </div>
+        <div class="stat-group-body" id="body-craft">
+          <div class="stat-lv-row">
+            <div class="stat-lv-bar-wrap">
+              <div class="stat-lv-bar-info"><span id="craft-cost-label">Avg of subs</span><span id="craft-pct">0</span></div>
+              <div class="stat-lv-bar-track"><div class="stat-lv-bar-fill" id="craft-bar"></div></div>
+            </div>
+          </div>
+          <div class="sub-stats cols-2">
+            <div class="sub-stat">
+              <span class="sub-stat-name">Alchemy</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-alchemy">0</span>
+                <span class="sub-stat-cost" id="sub-alchemy-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-alchemy-btn" data-sub="alchemy">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Tailor</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-tailor">0</span>
+                <span class="sub-stat-cost" id="sub-tailor-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-tailor-btn" data-sub="tailor">+</button>
+              </div>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-stat-name">Forger</span>
+              <div class="sub-stat-right">
+                <span class="sub-stat-val" id="sub-forger">0</span>
+                <span class="sub-stat-cost" id="sub-forger-cost">10 SP</span>
+                <button class="sub-lv-up-btn" id="sub-forger-btn" data-sub="forger">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="section.js"></script>
+  <script>
+    const ABILITY_GROUPS = [
+      { id: 'nat',   key: 'natLv',   subs: [['light','sub-light'],['dark','sub-dark'],['space','sub-space'],['time','sub-time']] },
+      { id: 'elem',  key: 'elemLv',  subs: [['fire','sub-fire'],['water','sub-water'],['earth','sub-earth'],['air','sub-air'],['gold','sub-gold'],['wood','sub-wood']] },
+      { id: 'mart',  key: 'martLv',  subs: [['combat','sub-combat'],['closeR','sub-closeR'],['midR','sub-midR'],['farR','sub-farR']] },
+      { id: 'oth',   key: 'othLv',   subs: [['spiritMag','sub-spiritMag'],['summoner','sub-summoner'],['special','sub-special']] },
+      { id: 'craft', key: 'craftLv', subs: [['alchemy','sub-alchemy'],['tailor','sub-tailor'],['forger','sub-forger']] },
+    ];
+
+    const SUB_CATEGORIES = [
+      { sk: 'light',     parentKey: 'natLv'   },
+      { sk: 'dark',      parentKey: 'natLv'   },
+      { sk: 'space',     parentKey: 'natLv'   },
+      { sk: 'time',      parentKey: 'natLv'   },
+      { sk: 'fire',      parentKey: 'elemLv'  },
+      { sk: 'water',     parentKey: 'elemLv'  },
+      { sk: 'earth',     parentKey: 'elemLv'  },
+      { sk: 'air',       parentKey: 'elemLv'  },
+      { sk: 'gold',      parentKey: 'elemLv'  },
+      { sk: 'wood',      parentKey: 'elemLv'  },
+      { sk: 'combat',    parentKey: 'martLv'  },
+      { sk: 'closeR',    parentKey: 'martLv'  },
+      { sk: 'midR',      parentKey: 'martLv'  },
+      { sk: 'farR',      parentKey: 'martLv'  },
+      { sk: 'spiritMag', parentKey: 'othLv'   },
+      { sk: 'summoner',  parentKey: 'othLv'   },
+      { sk: 'special',   parentKey: 'othLv'   },
+      { sk: 'alchemy',   parentKey: 'craftLv' },
+      { sk: 'tailor',    parentKey: 'craftLv' },
+      { sk: 'forger',    parentKey: 'craftLv' },
+    ];
+
+    // Sub cost: flat 10 SP = 1 point, always
+    const SUB_SP_COST = 10;
+
+    // Category level = floor( sum of subs / number of subs )
+    function catLevel(s, subs) {
+      const total = subs.reduce((sum, [sk]) => sum + (s[sk] || 0), 0);
+      return Math.floor(total / subs.length);
+    }
+
+    // Overall ability level = average of all derived category levels (floor)
+    function abilLevel(s) {
+      const total = ABILITY_GROUPS.reduce((sum, { subs }) => sum + catLevel(s, subs), 0);
+      return Math.floor(total / ABILITY_GROUPS.length);
+    }
+
+    function render() {
+      const s  = loadState();
+      const sp = s.sp || 0;
+
+      document.getElementById('sp-balance').textContent = sp;
+      document.getElementById('abil-lv').textContent    = abilLevel(s);
+
+      ABILITY_GROUPS.forEach(({ id, key, subs }) => {
+        // Derive category level from sub average
+        const lv = catLevel(s, subs);
+        if (s[key] !== lv) { s[key] = lv; saveState(s); }
+
+        // Progress bar: fractional part toward next whole level
+        const subTotal = subs.reduce((sum, [sk]) => sum + (s[sk] || 0), 0);
+        const exact    = subTotal / subs.length;
+        const frac     = exact - Math.floor(exact);
+
+        document.getElementById(`${id}-lv-badge`).textContent = `Lv ${lv}`;
+        document.getElementById(`${id}-pct`).textContent      = exact % 1 === 0 ? lv : exact.toFixed(2);
+        document.getElementById(`${id}-bar`).style.width      = (exact === 0 ? 0 : frac === 0 ? 100 : frac * 100) + '%';
+
+        // Sub values + button states
+        subs.forEach(([sk, elId]) => {
+          const subLv   = s[sk] || 0;
+          document.getElementById(elId).textContent              = subLv;
+          const costEl = document.getElementById(`sub-${sk}-cost`);
+          const btn    = document.getElementById(`sub-${sk}-btn`);
+          if (costEl) costEl.textContent = `${SUB_SP_COST} SP`;
+          if (btn)    btn.disabled       = sp < SUB_SP_COST;
+        });
+      });
+    }
+
+    // Sub "+" button — spend SP, +1 to that sub; category level auto-derives
+    SUB_CATEGORIES.forEach(({ sk, parentKey }) => {
+      const btn = document.getElementById(`sub-${sk}-btn`);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const s = loadState();
+        if ((s.sp || 0) < SUB_SP_COST) return;
+        s.sp  -= SUB_SP_COST;
+        s[sk]  = (s[sk] || 0) + 1;
+        // Recalculate derived category level
+        const group = ABILITY_GROUPS.find(g => g.key === parentKey);
+        if (group) s[parentKey] = catLevel(s, group.subs);
+        saveState(s);
+        render();
+      });
+    });
+
+    function toggleGroup(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
+      body.classList.toggle('open');
+      chev.classList.toggle('open', body.classList.contains('open'));
+    }
+
+    render();
+    setInterval(render, 500);
+  </script>
+</body>
+</html>

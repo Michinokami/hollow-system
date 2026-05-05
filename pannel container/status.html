@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Panel — Player Stats</title>
+  <link rel="stylesheet" href="../dashboard.css" />
+  <link rel="stylesheet" href="status.css" />
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="card" id="card">
+
+    <div class="bg-scene"></div>
+    <div class="bg-rune"></div>
+    <div class="bg-vignette"></div>
+    <div class="lightning l1"></div>
+    <div class="lightning l2"></div>
+
+    <div class="border-frame">
+      <div class="corner-gem gem-tl"></div>
+      <div class="corner-gem gem-tr"></div>
+      <div class="corner-gem gem-bl"></div>
+      <div class="corner-gem gem-br"></div>
+      <div class="edge-gem edge-top"></div>
+      <div class="edge-gem edge-bot"></div>
+    </div>
+
+    <div class="st-content">
+
+      <!-- Header -->
+      <div class="st-header">
+        <a class="st-back" href="../dashboard.html">← Back</a>
+        <h1 class="st-title">STATUS PANEL</h1>
+        <span class="st-title-sub">Player Stats</span>
+      </div>
+
+      <!-- Rank + Level hero block -->
+      <div class="st-hero" id="st-hero">
+        <div class="st-hero-left">
+          <span class="st-hero-icon" id="st-hero-icon">🌑</span>
+          <div>
+            <div class="st-hero-rank" id="st-hero-rank">Initiate (Tier I)</div>
+            <div class="st-hero-sub"  id="st-hero-sub">Aethelon's Novice</div>
+          </div>
+        </div>
+        <div class="st-hero-right">
+          <span class="st-hero-level" id="st-hero-level">1</span>
+          <span class="st-hero-level-label">LEVEL</span>
+        </div>
+      </div>
+
+      <!-- Rank progress bar -->
+      <div class="st-rank-prog">
+        <div class="st-rp-row">
+          <span class="st-rp-label">Rank Progress</span>
+          <span class="st-rp-range" id="st-rp-range">Lv 1 → 9</span>
+        </div>
+        <div class="st-rp-track">
+          <div class="st-rp-fill" id="st-rp-fill"></div>
+        </div>
+        <div class="st-rp-sub" id="st-rp-sub">Level 1 of 9 in Initiate</div>
+      </div>
+
+      <!-- Points grid -->
+      <div class="st-section-title">⚗️ ACQUIRED POINTS</div>
+      <div class="st-points-grid">
+        <div class="st-point-card" style="--pc:#f0d060">
+          <svg class="st-pc-coin" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="pcg" cx="40%" cy="35%" r="60%">
+                <stop offset="0%"   stop-color="#f0d060"/>
+                <stop offset="50%"  stop-color="#c8a030"/>
+                <stop offset="100%" stop-color="#7a5010"/>
+              </radialGradient>
+            </defs>
+            <circle cx="20" cy="20" r="18" fill="#7a5010"/>
+            <circle cx="20" cy="20" r="16" fill="url(#pcg)"/>
+            <circle cx="20" cy="20" r="13" fill="none" stroke="#f0d060" stroke-width="0.8" opacity="0.5"/>
+            <text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900"
+              fill="#3a2000" font-family="serif" opacity="0.85">VC</text>
+            <ellipse cx="14" cy="14" rx="4" ry="2.5" fill="rgba(255,255,255,0.25)" transform="rotate(-30,14,14)"/>
+          </svg>
+          <span class="st-pc-val" id="st-coin-val">0</span>
+          <span class="st-pc-key">Void<br>Coins (VC)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#60a5fa">
+          <span class="st-pc-icon">🛡️</span>
+          <span class="st-pc-val" id="st-ap">0</span>
+          <span class="st-pc-key">Attribute<br>Points (AP)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#a78bfa">
+          <span class="st-pc-icon">✨</span>
+          <span class="st-pc-val" id="st-sp">0</span>
+          <span class="st-pc-key">Skill<br>Points (SP)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#f87171">
+          <span class="st-pc-icon">🩸</span>
+          <span class="st-pc-val" id="st-bp">0</span>
+          <span class="st-pc-key">Blood<br>Points (BP)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#34d399">
+          <span class="st-pc-icon">🌐</span>
+          <span class="st-pc-val" id="st-dp">0</span>
+          <span class="st-pc-key">Domain<br>Points (DP)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#fde68a">
+          <span class="st-pc-icon">⭐</span>
+          <span class="st-pc-val" id="st-cp">0</span>
+          <span class="st-pc-key">Celestial<br>Points (CP)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#e879f9">
+          <span class="st-pc-icon">🎯</span>
+          <span class="st-pc-val" id="st-tc">0</span>
+          <span class="st-pc-key">Talent<br>Points (TC)</span>
+        </div>
+        <div class="st-point-card" style="--pc:#fb923c">
+          <span class="st-pc-icon">⛏️</span>
+          <span class="st-pc-val" id="st-mb">×1</span>
+          <span class="st-pc-key">Mining<br>Boost</span>
+        </div>
+      </div>
+
+      <!-- Misc stats -->
+      <div class="st-section-title">
+        <svg class="st-vc-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="gcg" cx="40%" cy="35%" r="60%">
+              <stop offset="0%"   stop-color="#f0d060"/>
+              <stop offset="50%"  stop-color="#c8a030"/>
+              <stop offset="100%" stop-color="#7a5010"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18" fill="#7a5010"/>
+          <circle cx="20" cy="20" r="16" fill="url(#gcg)"/>
+          <circle cx="20" cy="20" r="13" fill="none" stroke="#f0d060" stroke-width="0.8" opacity="0.5"/>
+          <text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900"
+            fill="#3a2000" font-family="serif" opacity="0.85">VC</text>
+          <ellipse cx="14" cy="14" rx="4" ry="2.5" fill="rgba(255,255,255,0.25)" transform="rotate(-30,14,14)"/>
+        </svg>
+        📋 GENERAL
+      </div>
+      <!-- General action buttons -->
+      <div class="st-action-btns">
+        <a class="st-action-btn" href="stat.html">
+          <span>⚔️</span>
+          <span>Stat</span>
+          <span class="st-btn-lv" id="btn-lv-stat">Lv 0</span>
+          <div class="st-btn-bar-track"><div class="st-btn-bar-fill" id="btn-bar-stat" style="--bc:#60a5fa"></div></div>
+        </a>
+        <a class="st-action-btn" href="skill.html">
+          <span>✨</span>
+          <span>Skill</span>
+          <span class="st-btn-lv" id="btn-lv-skill">Lv 0</span>
+          <div class="st-btn-bar-track"><div class="st-btn-bar-fill" id="btn-bar-skill" style="--bc:#a78bfa"></div></div>
+        </a>
+        <a class="st-action-btn" href="blood.html">
+          <span>🩸</span>
+          <span>Blood</span>
+          <span class="st-btn-lv" id="btn-lv-blood">Lv 0</span>
+          <div class="st-btn-bar-track"><div class="st-btn-bar-fill" id="btn-bar-blood" style="--bc:#f87171"></div></div>
+        </a>
+        <a class="st-action-btn" href="domain.html">
+          <span>🌐</span>
+          <span>Domain</span>
+          <span class="st-btn-lv" id="btn-lv-domain">Lv 0</span>
+          <div class="st-btn-bar-track"><div class="st-btn-bar-fill" id="btn-bar-domain" style="--bc:#34d399"></div></div>
+        </a>
+        <a class="st-action-btn" href="celestial.html">
+          <span>⭐</span>
+          <span>Celestial</span>
+          <span class="st-btn-lv" id="btn-lv-celestial">Lv 0</span>
+          <div class="st-btn-bar-track"><div class="st-btn-bar-fill" id="btn-bar-celestial" style="--bc:#fde68a"></div></div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="status.js"></script>
+</body>
+</html>

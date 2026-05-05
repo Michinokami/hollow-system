@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leveling System</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><span id="toast-msg"></span></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Main card -->
+  <div class="card" id="card">
+
+    <!-- Atmospheric background layers -->
+    <div class="bg-scene"></div>
+    <div class="bg-rune"></div>
+    <div class="bg-vignette"></div>
+    <div class="lightning l1"></div>
+    <div class="lightning l2"></div>
+
+    <!-- Ornate border overlay -->
+    <div class="border-frame">
+      <div class="corner-gem gem-tl"></div>
+      <div class="corner-gem gem-tr"></div>
+      <div class="corner-gem gem-bl"></div>
+      <div class="corner-gem gem-br"></div>
+      <div class="edge-gem edge-top"></div>
+      <div class="edge-gem edge-bot"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Title -->
+      <h1 class="title">LEVELING SYSTEM</h1>
+
+      <!-- Rank box -->
+      <div class="rank-box" id="rank-box">
+        <div class="rank-box-inner">
+          <!-- Corner ornaments -->
+          <div class="rb-corner rb-tl"></div>
+          <div class="rb-corner rb-tr"></div>
+          <div class="rb-corner rb-bl"></div>
+          <div class="rb-corner rb-br"></div>
+
+          <!-- Lion icon — using a proper heraldic lion head SVG path -->
+          <div class="rank-lion" id="rank-lion">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="maneG" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%"   stop-color="#d4c8e8"/>
+                  <stop offset="40%"  stop-color="#a898c8"/>
+                  <stop offset="100%" stop-color="#5a4878"/>
+                </radialGradient>
+                <radialGradient id="faceG" cx="50%" cy="40%" r="50%">
+                  <stop offset="0%"   stop-color="#e0d4f0"/>
+                  <stop offset="60%"  stop-color="#b8a8d4"/>
+                  <stop offset="100%" stop-color="#7a6898"/>
+                </radialGradient>
+                <filter id="sf">
+                  <feGaussianBlur stdDeviation="2.5" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- ── Mane (large fluffy ring) ── -->
+              <!-- Outer mane spikes -->
+              <ellipse cx="100" cy="105" rx="72" ry="68" fill="url(#maneG)" opacity="0.5" filter="url(#sf)"/>
+              <ellipse cx="100" cy="102" rx="62" ry="60" fill="url(#maneG)" opacity="0.65"/>
+              <!-- Mane texture strands -->
+              <path d="M44 70 Q30 55 38 40 Q46 55 50 68Z"  fill="url(#maneG)" opacity="0.8"/>
+              <path d="M156 70 Q170 55 162 40 Q154 55 150 68Z" fill="url(#maneG)" opacity="0.8"/>
+              <path d="M36 95 Q18 85 22 68 Q34 80 42 92Z"  fill="url(#maneG)" opacity="0.7"/>
+              <path d="M164 95 Q182 85 178 68 Q166 80 158 92Z" fill="url(#maneG)" opacity="0.7"/>
+              <path d="M40 120 Q22 115 24 98 Q38 108 44 118Z" fill="url(#maneG)" opacity="0.6"/>
+              <path d="M160 120 Q178 115 176 98 Q162 108 156 118Z" fill="url(#maneG)" opacity="0.6"/>
+              <path d="M55 148 Q40 148 38 132 Q52 136 58 146Z" fill="url(#maneG)" opacity="0.6"/>
+              <path d="M145 148 Q160 148 162 132 Q148 136 142 146Z" fill="url(#maneG)" opacity="0.6"/>
+              <path d="M72 158 Q62 162 58 148 Q70 148 76 156Z" fill="url(#maneG)" opacity="0.55"/>
+              <path d="M128 158 Q138 162 142 148 Q130 148 124 156Z" fill="url(#maneG)" opacity="0.55"/>
+
+              <!-- ── Ears (behind mane) ── -->
+              <path d="M62 52 Q52 28 68 22 Q76 38 72 54Z" fill="url(#faceG)"/>
+              <path d="M138 52 Q148 28 132 22 Q124 38 128 54Z" fill="url(#faceG)"/>
+              <!-- Inner ear -->
+              <path d="M65 50 Q58 34 68 28 Q73 40 70 52Z" fill="#3a2858" opacity="0.5"/>
+              <path d="M135 50 Q142 34 132 28 Q127 40 130 52Z" fill="#3a2858" opacity="0.5"/>
+
+              <!-- ── Face ── -->
+              <ellipse cx="100" cy="95" rx="46" ry="50" fill="url(#faceG)"/>
+
+              <!-- ── Forehead fur lines ── -->
+              <path d="M88 58 Q100 52 112 58" stroke="#9888b8" stroke-width="1.5" fill="none" opacity="0.6"/>
+              <path d="M84 64 Q100 57 116 64" stroke="#9888b8" stroke-width="1" fill="none" opacity="0.4"/>
+
+              <!-- ── Eyes ── -->
+              <!-- Eye sockets -->
+              <ellipse cx="80" cy="88" rx="14" ry="12" fill="#1a0a2e"/>
+              <ellipse cx="120" cy="88" rx="14" ry="12" fill="#1a0a2e"/>
+              <!-- Iris -->
+              <ellipse cx="80" cy="88" rx="10" ry="9" fill="#4a3060"/>
+              <ellipse cx="120" cy="88" rx="10" ry="9" fill="#4a3060"/>
+              <!-- Pupil -->
+              <ellipse cx="80" cy="89" rx="5" ry="7" fill="#0a0418"/>
+              <ellipse cx="120" cy="89" rx="5" ry="7" fill="#0a0418"/>
+              <!-- Eye shine -->
+              <circle cx="83" cy="84" r="3" fill="rgba(255,255,255,0.75)"/>
+              <circle cx="123" cy="84" r="3" fill="rgba(255,255,255,0.75)"/>
+              <circle cx="77" cy="91" r="1.5" fill="rgba(255,255,255,0.3)"/>
+              <circle cx="117" cy="91" r="1.5" fill="rgba(255,255,255,0.3)"/>
+              <!-- Brow ridge -->
+              <path d="M68 78 Q80 72 92 78" stroke="#7a6898" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M108 78 Q120 72 132 78" stroke="#7a6898" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- ── Nose ── -->
+              <path d="M90 110 Q100 106 110 110 Q106 118 100 120 Q94 118 90 110Z" fill="#5a3870"/>
+              <path d="M92 111 Q100 108 108 111" stroke="#7a5890" stroke-width="1" fill="none"/>
+              <!-- Nose highlight -->
+              <ellipse cx="96" cy="111" rx="3" ry="2" fill="rgba(255,255,255,0.25)"/>
+
+              <!-- ── Mouth ── -->
+              <path d="M100 120 L100 126" stroke="#5a3870" stroke-width="1.5"/>
+              <path d="M100 126 Q88 134 82 130" stroke="#5a3870" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M100 126 Q112 134 118 130" stroke="#5a3870" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+              <!-- ── Whisker dots ── -->
+              <circle cx="76" cy="122" r="2" fill="#7a6898" opacity="0.7"/>
+              <circle cx="76" cy="128" r="2" fill="#7a6898" opacity="0.7"/>
+              <circle cx="76" cy="134" r="2" fill="#7a6898" opacity="0.7"/>
+              <circle cx="124" cy="122" r="2" fill="#7a6898" opacity="0.7"/>
+              <circle cx="124" cy="128" r="2" fill="#7a6898" opacity="0.7"/>
+              <circle cx="124" cy="134" r="2" fill="#7a6898" opacity="0.7"/>
+
+              <!-- ── Whiskers ── -->
+              <line x1="76" y1="122" x2="38" y2="116" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+              <line x1="76" y1="128" x2="36" y2="128" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+              <line x1="76" y1="134" x2="40" y2="140" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+              <line x1="124" y1="122" x2="162" y2="116" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+              <line x1="124" y1="128" x2="164" y2="128" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+              <line x1="124" y1="134" x2="160" y2="140" stroke="#9888b8" stroke-width="1" opacity="0.5"/>
+
+              <!-- ── Chin fur ── -->
+              <ellipse cx="100" cy="148" rx="18" ry="10" fill="url(#faceG)" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <!-- Rank info -->
+          <div class="rank-info">
+            <span class="rank-label">RANK:</span>
+            <span class="rank-name" id="rank-name">Sentinel (Tier I)</span>
+            <span class="rank-subtitle" id="rank-subtitle">Aethelon's Chosen</span>
+          </div>
+
+          <!-- Star badge -->
+          <div class="rank-star-wrap">
+            <svg class="rank-star" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="starGrad" cx="50%" cy="30%" r="60%">
+                  <stop offset="0%" stop-color="#e8e0f0"/>
+                  <stop offset="50%" stop-color="#b0a0c8"/>
+                  <stop offset="100%" stop-color="#5a4a7a"/>
+                </radialGradient>
+                <filter id="starGlow">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <polygon points="30,4 36,22 56,22 40,34 46,52 30,40 14,52 20,34 4,22 24,22"
+                fill="url(#starGrad)" stroke="#9080b8" stroke-width="1"
+                filter="url(#starGlow)"/>
+              <!-- Star shine -->
+              <polygon points="30,8 34,20 28,20" fill="rgba(255,255,255,0.4)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level row -->
+      <div class="level-row">
+        <span class="level-label">LEVEL:</span>
+        <span class="level-num" id="level-num">1</span>
+        <span class="level-max">/ 100</span>
+      </div>
+
+      <!-- Void Coin section -->
+      <div class="vc-section">
+        <div class="vc-header">
+          <div class="vc-coin-wrap">
+            <svg class="vc-coin" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="coinG" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%"   stop-color="#f0d060"/>
+                  <stop offset="50%"  stop-color="#c8a030"/>
+                  <stop offset="100%" stop-color="#7a5010"/>
+                </radialGradient>
+              </defs>
+              <circle cx="20" cy="20" r="18" fill="#7a5010"/>
+              <circle cx="20" cy="20" r="16" fill="url(#coinG)"/>
+              <circle cx="20" cy="20" r="13" fill="none" stroke="#f0d060" stroke-width="0.8" opacity="0.5"/>
+              <text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900"
+                fill="#3a2000" font-family="serif" opacity="0.85">VC</text>
+              <ellipse cx="14" cy="14" rx="4" ry="2.5" fill="rgba(255,255,255,0.25)" transform="rotate(-30,14,14)"/>
+            </svg>
+          </div>
+          <div class="vc-info">
+            <span class="vc-label">VOID COINS</span>
+            <span class="vc-balance" id="vc-balance">0</span>
+          </div>
+          <button class="vc-pause-btn" id="vc-pause-btn" title="Pause / Resume Mining">⏸</button>
+        </div>
+
+        <!-- Coin XP bar -->
+        <div class="vc-bar-row">
+          <span class="vc-bar-label" id="vc-bar-label">0.000 / 10 VC</span>
+          <span class="vc-bar-pct"   id="vc-bar-pct">0%</span>
+        </div>
+        <div class="vc-track">
+          <div class="vc-fill" id="vc-fill">
+            <div class="vc-shimmer"></div>
+          </div>
+        </div>
+        <div class="vc-next-label" id="vc-next-label">Next tier at 10 VC</div>
+      </div>
+
+      <!-- Status Panel -->
+      <a class="status-btn" href="pannel container/status.html">
+        <span class="sb-icons">⚔️</span>
+        <span class="sb-text">Status Panel </span>
+      </a>
+
+      <!-- Conversion Panel -->
+      <a class="status-btn" href="coin converter/convert.html">
+        <span class="sb-icons">📊</span>
+        <span class="sb-text">Conversion Panel </em></span>
+      </a>
+
+      <!-- Bottom row -->
+      <div class="bottom-row">
+        <button class="show-ranks-btn" id="show-ranks-btn">Show All Ranks</button>
+        <div class="void-attunement" id="skull-btn">
+          <svg class="va-crest" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="rgba(30,10,50,0.8)" stroke="#6b3a9a" stroke-width="1.5"/>
+            <text x="20" y="26" text-anchor="middle" font-size="16" fill="#c084fc">♛</text>
+          </svg>
+          <span class="va-label">Void Attunement</span>
+        </div>
+      </div>
+
+      <!-- Ranks list -->
+      <div class="ranks-list" id="ranks-list"></div>
+
+    </div><!-- /content -->
+  </div><!-- /card -->
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
