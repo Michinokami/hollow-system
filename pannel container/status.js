@@ -170,7 +170,7 @@ setInterval(() => { renderStats(); renderSectionBtns(); }, 500);
 
 // ── Action buttons ────────────────────────────────────────────────────────────
 document.getElementById('btn-dashboard').addEventListener('click', () => {
-  window.location.href = 'dashboard.html';
+  window.location.href = 'index.html';
 });
 
 document.getElementById('btn-convert').addEventListener('click', () => {
@@ -178,7 +178,7 @@ document.getElementById('btn-convert').addEventListener('click', () => {
 });
 
 document.getElementById('btn-mining').addEventListener('click', () => {
-  window.location.href = 'dashboard.html';
+  window.location.href = 'index.html';
 });
 
 // Show All Ranks toggle

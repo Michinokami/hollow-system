@@ -15,7 +15,11 @@
       border-radius: var(--radius); padding: 14px 16px;
       box-shadow: 0 0 18px rgba(248,113,113,0.1);
     }
-    .blood-header-left { display: flex; align-items: center; gap: 10px; }
+    .blood-header-left { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+    }
     .blood-header-icon  { font-size: 1.8rem; filter: drop-shadow(0 0 8px rgba(248,113,113,0.6)); }
     .blood-header-title { font-size: 1rem; font-weight: 900; color: #f87171; letter-spacing: 0.1em; text-transform: uppercase; }
     .blood-header-sub   { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
@@ -94,7 +98,24 @@
     .bloodline-sub-btn:active { transform: scale(0.93); }
     .bloodline-sub-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
 
-    /* Purity bar */
+    /* ── Bloodline rank badge ── */
+    .bloodline-rank-badge {
+      font-size: 0.62rem; font-weight: 700;
+      padding: 2px 9px; border-radius: 50px;
+      border: 1px solid rgba(248,113,113,0.4);
+      background: rgba(248,113,113,0.1);
+      color: #fca5a5;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+    }
+    .bloodline-rank-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(248,113,113,0.1);
+      font-size: 0.72rem;
+    }
+    .bloodline-rank-label { color: var(--muted); }
+    .bloodline-rank-name  { font-weight: 800; }
     .bloodline-purity-wrap {
       padding: 10px 14px;
       border-bottom: 1px solid rgba(248,113,113,0.1);
@@ -183,11 +204,16 @@
             <span class="bloodline-name">Dragon Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-rank-badge" id="dragon-rank-badge">Mortal</span>
             <span class="bloodline-lv-badge" id="dragon-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-dragon">▾</span>
           </div>
         </div>
         <div class="bloodline-body" id="body-dragon">
+          <div class="bloodline-rank-row">
+            <span class="bloodline-rank-label">Rank</span>
+            <span class="bloodline-rank-name" id="dragon-rank-name" style="color:#f87171">Mortal</span>
+          </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
               <span>Purity</span><span id="dragon-purity">0%</span>
@@ -196,10 +222,9 @@
           </div>
           <div class="bloodline-lv-row">
             <div class="bloodline-lv-bar-wrap">
-              <div class="bloodline-lv-bar-info"><span id="dragon-cost">Cost: 10 BP</span><span id="dragon-pct">0%</span></div>
+              <div class="bloodline-lv-bar-info"><span id="dragon-cost">Sub Level</span><span id="dragon-pct">0</span></div>
               <div class="bloodline-lv-bar-track"><div class="bloodline-lv-bar-fill" id="dragon-bar"></div></div>
             </div>
-            <button class="bloodline-lv-btn" id="dragon-btn">Level Up</button>
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
@@ -246,11 +271,16 @@
             <span class="bloodline-name">Phoenix Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-rank-badge" id="phoenix-rank-badge">Mortal</span>
             <span class="bloodline-lv-badge" id="phoenix-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-phoenix">▾</span>
           </div>
         </div>
         <div class="bloodline-body" id="body-phoenix">
+          <div class="bloodline-rank-row">
+            <span class="bloodline-rank-label">Rank</span>
+            <span class="bloodline-rank-name" id="phoenix-rank-name" style="color:#f87171">Mortal</span>
+          </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
               <span>Purity</span><span id="phoenix-purity">0%</span>
@@ -259,10 +289,9 @@
           </div>
           <div class="bloodline-lv-row">
             <div class="bloodline-lv-bar-wrap">
-              <div class="bloodline-lv-bar-info"><span id="phoenix-cost">Cost: 10 BP</span><span id="phoenix-pct">0%</span></div>
+              <div class="bloodline-lv-bar-info"><span id="phoenix-cost">Sub Level</span><span id="phoenix-pct">0</span></div>
               <div class="bloodline-lv-bar-track"><div class="bloodline-lv-bar-fill" id="phoenix-bar"></div></div>
             </div>
-            <button class="bloodline-lv-btn" id="phoenix-btn">Level Up</button>
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
@@ -309,11 +338,16 @@
             <span class="bloodline-name">Tiger Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-rank-badge" id="tiger-rank-badge">Mortal</span>
             <span class="bloodline-lv-badge" id="tiger-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-tiger">▾</span>
           </div>
         </div>
         <div class="bloodline-body" id="body-tiger">
+          <div class="bloodline-rank-row">
+            <span class="bloodline-rank-label">Rank</span>
+            <span class="bloodline-rank-name" id="tiger-rank-name" style="color:#f87171">Mortal</span>
+          </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
               <span>Purity</span><span id="tiger-purity">0%</span>
@@ -322,10 +356,9 @@
           </div>
           <div class="bloodline-lv-row">
             <div class="bloodline-lv-bar-wrap">
-              <div class="bloodline-lv-bar-info"><span id="tiger-cost">Cost: 10 BP</span><span id="tiger-pct">0%</span></div>
+              <div class="bloodline-lv-bar-info"><span id="tiger-cost">Sub Level</span><span id="tiger-pct">0</span></div>
               <div class="bloodline-lv-bar-track"><div class="bloodline-lv-bar-fill" id="tiger-bar"></div></div>
             </div>
-            <button class="bloodline-lv-btn" id="tiger-btn">Level Up</button>
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
@@ -372,11 +405,16 @@
             <span class="bloodline-name">Tortoise Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-rank-badge" id="tortoise-rank-badge">Mortal</span>
             <span class="bloodline-lv-badge" id="tortoise-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-tortoise">▾</span>
           </div>
         </div>
         <div class="bloodline-body" id="body-tortoise">
+          <div class="bloodline-rank-row">
+            <span class="bloodline-rank-label">Rank</span>
+            <span class="bloodline-rank-name" id="tortoise-rank-name" style="color:#f87171">Mortal</span>
+          </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
               <span>Purity</span><span id="tortoise-purity">0%</span>
@@ -385,10 +423,9 @@
           </div>
           <div class="bloodline-lv-row">
             <div class="bloodline-lv-bar-wrap">
-              <div class="bloodline-lv-bar-info"><span id="tortoise-cost">Cost: 10 BP</span><span id="tortoise-pct">0%</span></div>
+              <div class="bloodline-lv-bar-info"><span id="tortoise-cost">Sub Level</span><span id="tortoise-pct">0</span></div>
               <div class="bloodline-lv-bar-track"><div class="bloodline-lv-bar-fill" id="tortoise-bar"></div></div>
             </div>
-            <button class="bloodline-lv-btn" id="tortoise-btn">Level Up</button>
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
@@ -432,6 +469,61 @@
 
   <script src="section.js"></script>
   <script>
+    // ── Bloodline rank tables (per bloodline, level-based) ────────────────────
+    const BLOOD_RANKS = {
+      dragon: [
+        { minLv:  0, name: 'Mortal',        color: '#94a3b8' },
+        { minLv:  5, name: 'Wyrmling',       color: '#a78bfa' },
+        { minLv: 10, name: 'Drake',          color: '#c084fc' },
+        { minLv: 20, name: 'Serpent',        color: '#818cf8' },
+        { minLv: 35, name: 'Elder Drake',    color: '#67e8f9' },
+        { minLv: 50, name: 'Dragon Knight',  color: '#f59e0b' },
+        { minLv: 65, name: 'Ancient Dragon', color: '#fb923c' },
+        { minLv: 80, name: 'Dragon Lord',    color: '#f43f5e' },
+        { minLv: 95, name: 'True Dragon',    color: '#fde68a' },
+      ],
+      phoenix: [
+        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
+        { minLv:  5, name: 'Ember',          color: '#fca5a5' },
+        { minLv: 10, name: 'Flameling',      color: '#f87171' },
+        { minLv: 20, name: 'Ashborn',        color: '#fb923c' },
+        { minLv: 35, name: 'Pyre Walker',    color: '#f59e0b' },
+        { minLv: 50, name: 'Reborn',         color: '#fde68a' },
+        { minLv: 65, name: 'Eternal Flame',  color: '#c084fc' },
+        { minLv: 80, name: 'Undying',        color: '#f43f5e' },
+        { minLv: 95, name: 'True Phoenix',   color: '#e9d5ff' },
+      ],
+      tiger: [
+        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
+        { minLv:  5, name: 'Cub',            color: '#fde68a' },
+        { minLv: 10, name: 'Stalker',        color: '#fb923c' },
+        { minLv: 20, name: 'Fang',           color: '#f59e0b' },
+        { minLv: 35, name: 'Blood Fang',     color: '#f87171' },
+        { minLv: 50, name: 'War Tiger',      color: '#dc2626' },
+        { minLv: 65, name: 'Apex Predator',  color: '#c084fc' },
+        { minLv: 80, name: 'Tiger Lord',     color: '#818cf8' },
+        { minLv: 95, name: 'True Tiger',     color: '#e9d5ff' },
+      ],
+      tortoise: [
+        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
+        { minLv:  5, name: 'Hatchling',      color: '#6ee7b7' },
+        { minLv: 10, name: 'Shell Guard',    color: '#34d399' },
+        { minLv: 20, name: 'Iron Shell',     color: '#10b981' },
+        { minLv: 35, name: 'Stone Bastion',  color: '#67e8f9' },
+        { minLv: 50, name: 'Void Shell',     color: '#818cf8' },
+        { minLv: 65, name: 'Ancient Ward',   color: '#c084fc' },
+        { minLv: 80, name: 'Eternal Guard',  color: '#f59e0b' },
+        { minLv: 95, name: 'True Tortoise',  color: '#e9d5ff' },
+      ],
+    };
+
+    function getBloodRank(bloodId, lv) {
+      const ranks = BLOOD_RANKS[bloodId];
+      let rank = ranks[0];
+      for (const r of ranks) { if (lv >= r.minLv) rank = r; else break; }
+      return rank;
+    }
+
     // Bloodline definitions with their subcategories
     const BLOODLINES = [
       {
@@ -452,15 +544,26 @@
       },
     ];
 
-    // Sub cost: (currentLv + 1) * 10 — same scaling as bloodline level
-    function subBpCost(currentLv) { return (currentLv + 1) * 10; }
+    const SUB_MAX = 1000;
+    const SUB_BP_COST = 10; // flat cost always
 
     // Purity: each level = 5%, capped at 100%
     function purity(lv) { return Math.min(lv * 5, 100); }
 
-    // Overall level = sum of all bloodline levels
+    // Sub level = total points of all subs / number of subs (exact, no floor)
+    function subLevel(s, subs) {
+      const total = subs.reduce((sum, [sk]) => sum + Math.min(s[sk] || 0, SUB_MAX), 0);
+      return total / subs.length;
+    }
+
+    // Bloodline stored level = floor of sub level
+    function bloodlineLevel(s, subs) {
+      return Math.floor(subLevel(s, subs));
+    }
+
+    // Overall level = sum of all derived bloodline levels
     function overallLv(s) {
-      return BLOODLINES.reduce((sum, b) => sum + (s[b.key] || 0), 0);
+      return BLOODLINES.reduce((sum, b) => sum + bloodlineLevel(s, b.subs), 0);
     }
 
     // Ratio: this bloodline's levels / total levels × 100
@@ -476,53 +579,53 @@
       document.getElementById('bp-balance').textContent           = bp;
       document.getElementById('blood-overall-lv').textContent     = tot;
       document.getElementById('blood-overall-purity').textContent = purity(tot) + '%';
-      const maxLv = Math.max(...BLOODLINES.map(b => s[b.key] || 0));
+      const maxLv = Math.max(...BLOODLINES.map(b => bloodlineLevel(s, b.subs)));
       document.getElementById('blood-overall-ratio').textContent  = ratio(maxLv, tot) + '%';
 
       BLOODLINES.forEach(({ id, key, subs }) => {
-        const lv   = s[key] || 0;
-        const cost = levelUpCost(lv + 1);
-        const pur  = purity(lv);
-        const pct  = Math.min((bp / cost) * 100, 100);
+        const exact = subLevel(s, subs);
+        const lv    = Math.floor(exact);
+        if (s[key] !== lv) { s[key] = lv; saveState(s); }
 
-        document.getElementById(`${id}-lv-badge`).textContent      = `Lv ${lv}`;
-        document.getElementById(`${id}-purity`).textContent        = pur + '%';
-        document.getElementById(`${id}-purity-bar`).style.width    = pur + '%';
-        document.getElementById(`${id}-cost`).textContent          = `Cost: ${cost} BP`;
-        document.getElementById(`${id}-pct`).textContent           = pct.toFixed(0) + '%';
-        document.getElementById(`${id}-bar`).style.width           = pct + '%';
-        document.getElementById(`${id}-btn`).disabled              = bp < cost;
+        const pur  = purity(lv);
+        const rank = getBloodRank(id, lv);
+
+        // Progress bar: exact / SUB_MAX
+        const barPct = (exact / SUB_MAX) * 100;
+
+        // Header badge
+        const badge = document.getElementById(`${id}-rank-badge`);
+        badge.textContent       = rank.name;
+        badge.style.color       = rank.color;
+        badge.style.borderColor = rank.color + '88';
+        badge.style.background  = rank.color + '18';
+
+        // Expanded rank row
+        const rankName = document.getElementById(`${id}-rank-name`);
+        rankName.textContent      = rank.name;
+        rankName.style.color      = rank.color;
+        rankName.style.textShadow = `0 0 10px ${rank.color}88`;
+
+        document.getElementById(`${id}-lv-badge`).textContent   = `Lv ${lv}`;
+        document.getElementById(`${id}-purity`).textContent     = pur + '%';
+        document.getElementById(`${id}-purity-bar`).style.width = pur + '%';
+        document.getElementById(`${id}-pct`).textContent        = exact % 1 === 0 ? exact.toFixed(0) : exact.toFixed(2);
+        document.getElementById(`${id}-bar`).style.width        = Math.min(barPct, 100) + '%';
 
         // Subcategory display + button state
         subs.forEach(([sk]) => {
-          const subLv   = s[sk] || 0;
-          const subCost = subBpCost(subLv);
-          const valEl   = document.getElementById(`sub-${sk}`);
-          const costEl  = document.getElementById(`sub-${sk}-cost`);
-          const btn     = document.getElementById(`sub-${sk}-btn`);
+          const subLv  = Math.min(s[sk] || 0, SUB_MAX);
+          const valEl  = document.getElementById(`sub-${sk}`);
+          const costEl = document.getElementById(`sub-${sk}-cost`);
+          const btn    = document.getElementById(`sub-${sk}-btn`);
           if (valEl)  valEl.textContent  = subLv;
-          if (costEl) costEl.textContent = `${subCost} BP`;
-          if (btn)    btn.disabled       = bp < subCost;
+          if (costEl) costEl.textContent = subLv >= SUB_MAX ? 'MAX' : `${SUB_BP_COST} BP`;
+          if (btn)    btn.disabled       = bp < SUB_BP_COST || subLv >= SUB_MAX;
         });
       });
     }
 
-    // Bloodline "Level Up" button — +1 to bloodline level AND all its subs
-    BLOODLINES.forEach(({ id, key, subs }) => {
-      document.getElementById(`${id}-btn`).addEventListener('click', () => {
-        const s    = loadState();
-        const lv   = s[key] || 0;
-        const cost = levelUpCost(lv + 1);
-        if ((s.bp || 0) < cost) return;
-        s.bp   -= cost;
-        s[key]  = lv + 1;
-        subs.forEach(([sk]) => { s[sk] = (s[sk] || 0) + 1; });
-        saveState(s);
-        render();
-      });
-    });
-
-    // Subcategory "+" button — spends BP on just that sub, +1 to parent bloodline level
+    // Subcategory "+" button — spend BP, +1 to sub (capped at 1000); level auto-derives
     BLOODLINES.forEach(({ key, subs }) => {
       subs.forEach(([sk]) => {
         const btn = document.getElementById(`sub-${sk}-btn`);
@@ -530,11 +633,12 @@
         btn.addEventListener('click', () => {
           const s    = loadState();
           const lv   = s[sk] || 0;
+          if (lv >= SUB_MAX) return;
           const cost = subBpCost(lv);
           if ((s.bp || 0) < cost) return;
           s.bp  -= cost;
           s[sk]  = lv + 1;
-          s[key] = (s[key] || 0) + 1;
+          s[key] = bloodlineLevel(s, subs);
           saveState(s);
           render();
         });
