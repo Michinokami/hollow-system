@@ -15,15 +15,39 @@
       border-radius: var(--radius); padding: 14px 16px;
       box-shadow: 0 0 18px rgba(248,113,113,0.1);
     }
+
     .blood-header-left { 
       display: flex; 
       align-items: center; 
       gap: 10px; 
     }
-    .blood-header-icon  { font-size: 1.8rem; filter: drop-shadow(0 0 8px rgba(248,113,113,0.6)); }
-    .blood-header-title { font-size: 1rem; font-weight: 900; color: #f87171; letter-spacing: 0.1em; text-transform: uppercase; }
-    .blood-header-sub   { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
-    .blood-overall-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+    .blood-header-icon  { 
+      font-size: 1.8rem; 
+      filter: drop-shadow(0 0 8px rgba(248,113,113,0.6)); 
+    }
+
+    .blood-header-title { 
+      font-size: 1rem; 
+      font-weight: 900; 
+      color: #f87171; 
+      letter-spacing: 0.1em; 
+      text-transform: uppercase; 
+    }
+
+    .blood-header-sub   { 
+      font-size: 0.62rem; 
+      color: var(--muted); 
+      margin-top: 2px; 
+    }
+
+    .blood-overall-right { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: flex-end; 
+      gap: 6px; 
+    }
+
     .blood-overall-lv {
       display: flex; flex-direction: column; align-items: center;
       background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
@@ -62,9 +86,9 @@
     .bloodline-icon { font-size: 1.4rem; }
     .bloodline-name { font-size: 0.9rem; font-weight: 800; color: var(--text); }
     .bloodline-lv-badge {
-      font-size: 0.68rem; font-weight: 700; color: #f87171;
-      background: rgba(248,113,113,0.12);
-      border: 1px solid rgba(248,113,113,0.3);
+      font-size: 0.68rem; font-weight: 700; color: var(--muted);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 50px; padding: 2px 8px;
     }
     .bloodline-right { display: flex; align-items: center; gap: 8px; }
@@ -86,17 +110,39 @@
     }
     .bloodline-stat-name { font-size: 0.72rem; color: var(--muted); }
     .bloodline-stat-val  { font-size: 0.9rem; font-weight: 800; color: #f87171; }
-    .bloodline-stat-right { display: flex; align-items: center; gap: 8px; }
-    .bloodline-sub-cost { font-size: 0.58rem; color: var(--muted); }
-    .bloodline-sub-btn {
-      background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.35);
-      border-radius: 6px; color: #fca5a5; font-size: 0.6rem; font-weight: 700;
-      padding: 3px 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
+    /* ── Per-sub BP input ── */
+    .bloodline-stat {
+      display: flex; flex-direction: column;
+      padding: 8px 14px; background: rgba(15,8,35,0.6);
+      gap: 5px;
     }
-    .bloodline-sub-btn:hover:not(:disabled) { background: rgba(248,113,113,0.25); transform: translateY(-1px); }
-    .bloodline-sub-btn:active { transform: scale(0.93); }
-    .bloodline-sub-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+    .bloodline-stat-top { display: flex; align-items: center; justify-content: space-between; }
+    .bloodline-stat-name { font-size: 0.72rem; color: var(--muted); }
+    .bloodline-stat-val  { font-size: 0.9rem; font-weight: 800; color: #f87171; }
+    .bloodline-stat-right { display: flex; align-items: center; gap: 6px; }
+    .bloodline-sub-cost { font-size: 0.58rem; color: var(--muted); }
+    .bloodline-sub-input-row { display: flex; align-items: center; gap: 6px; }
+    .bloodline-sub-bp-input {
+      flex: 1;
+      background: rgba(248,113,113,0.08);
+      border: 1px solid rgba(248,113,113,0.3);
+      border-radius: 6px;
+      color: #fca5a5;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .bloodline-sub-bp-input:focus {
+      border-color: #f87171;
+      box-shadow: 0 0 6px rgba(248,113,113,0.25);
+    }
+    .bloodline-sub-bp-input::placeholder { color: rgba(248,113,113,0.3); font-weight: 400; }
+    .bloodline-sub-bp-input:disabled { opacity: 0.3; cursor: not-allowed; }
+    .bloodline-sub-hint { font-size: 0.55rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    .bloodline-sub-btn { display: none; }
 
     /* ── Bloodline rank badge ── */
     .bloodline-rank-badge {
@@ -124,6 +170,21 @@
     .bloodline-purity-row { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
     .bloodline-purity-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
     .bloodline-purity-fill  { height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #f87171); border-radius: 50px; box-shadow: 0 0 6px rgba(248,113,113,0.5); transition: width 0.4s ease; }
+
+    /* Level info row */
+    .bloodline-lv-info-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(248,113,113,0.1);
+      background: rgba(248,113,113,0.04);
+    }
+    .bloodline-lv-info-label {
+      font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .bloodline-lv-info-val {
+      font-size: 1.4rem; font-weight: 900; color: #f87171;
+      line-height: 1; text-shadow: 0 0 12px rgba(248,113,113,0.5);
+    }
 
     /* Level up row */
     .bloodline-lv-row {
@@ -190,6 +251,9 @@
             <span class="blood-overall-label">Level</span>
           </div>
           <div class="blood-purity-row">
+            <span class="blood-purity-badge" id="blood-overall-rank-badge" style="font-size:0.75rem;">⬛ Dormant</span>
+          </div>
+          <div class="blood-purity-row">
             <span class="blood-purity-badge">Purity: <span id="blood-overall-purity">0%</span></span>
             <span class="blood-purity-badge">Ratio: <span id="blood-overall-ratio">0%</span></span>
           </div>
@@ -204,8 +268,8 @@
             <span class="bloodline-name">Dragon Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-lv-badge" id="dragon-lv-badge">Rank 0</span>
             <span class="bloodline-rank-badge" id="dragon-rank-badge">Mortal</span>
-            <span class="bloodline-lv-badge" id="dragon-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-dragon">▾</span>
           </div>
         </div>
@@ -213,6 +277,10 @@
           <div class="bloodline-rank-row">
             <span class="bloodline-rank-label">Rank</span>
             <span class="bloodline-rank-name" id="dragon-rank-name" style="color:#f87171">Mortal</span>
+          </div>
+          <div class="bloodline-lv-info-row">
+            <span class="bloodline-lv-info-label">Level</span>
+            <span class="bloodline-lv-info-val" id="dragon-sublv">0</span>
           </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
@@ -228,35 +296,54 @@
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Strength</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-drgStr">0</span>
-                <span class="bloodline-sub-cost" id="sub-drgStr-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-drgStr-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Strength</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-drgStr">0</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-drgStr-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Scales</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-drgScl">0</span>
-                <span class="bloodline-sub-cost" id="sub-drgScl-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-drgScl-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Scales</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-drgScl">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-drgScl-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Breath</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-drgBrt">0</span>
-                <span class="bloodline-sub-cost" id="sub-drgBrt-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-drgBrt-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Breath</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-drgBrt">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-drgBrt-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Dominance</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-drgDom">0</span>
-                <span class="bloodline-sub-cost" id="sub-drgDom-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-drgDom-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Dominance</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-drgDom">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-drgDom-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
           </div>
@@ -271,8 +358,8 @@
             <span class="bloodline-name">Phoenix Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-lv-badge" id="phoenix-lv-badge">Rank 0</span>
             <span class="bloodline-rank-badge" id="phoenix-rank-badge">Mortal</span>
-            <span class="bloodline-lv-badge" id="phoenix-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-phoenix">▾</span>
           </div>
         </div>
@@ -280,6 +367,10 @@
           <div class="bloodline-rank-row">
             <span class="bloodline-rank-label">Rank</span>
             <span class="bloodline-rank-name" id="phoenix-rank-name" style="color:#f87171">Mortal</span>
+          </div>
+          <div class="bloodline-lv-info-row">
+            <span class="bloodline-lv-info-label">Level</span>
+            <span class="bloodline-lv-info-val" id="phoenix-sublv">0</span>
           </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
@@ -295,35 +386,55 @@
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Rebirth</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-phxReb">0</span>
-                <span class="bloodline-sub-cost" id="sub-phxReb-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-phxReb-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Rebirth</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-phxReb">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-phxReb-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Flame</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-phxFlm">0</span>
-                <span class="bloodline-sub-cost" id="sub-phxFlm-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-phxFlm-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Flame</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-phxFlm">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-phxFlm-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Ascension</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-phxAsc">0</span>
-                <span class="bloodline-sub-cost" id="sub-phxAsc-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-phxAsc-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Ascension</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-phxAsc">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-phxAsc-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Radiance</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-phxRad">0</span>
-                <span class="bloodline-sub-cost" id="sub-phxRad-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-phxRad-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Radiance</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-phxRad">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-phxRad-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
           </div>
@@ -338,8 +449,8 @@
             <span class="bloodline-name">Tiger Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-lv-badge" id="tiger-lv-badge">Rank 0</span>
             <span class="bloodline-rank-badge" id="tiger-rank-badge">Mortal</span>
-            <span class="bloodline-lv-badge" id="tiger-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-tiger">▾</span>
           </div>
         </div>
@@ -347,6 +458,10 @@
           <div class="bloodline-rank-row">
             <span class="bloodline-rank-label">Rank</span>
             <span class="bloodline-rank-name" id="tiger-rank-name" style="color:#f87171">Mortal</span>
+          </div>
+          <div class="bloodline-lv-info-row">
+            <span class="bloodline-lv-info-label">Level</span>
+            <span class="bloodline-lv-info-val" id="tiger-sublv">0</span>
           </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
@@ -362,35 +477,55 @@
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Ferocity</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-tgrFer">0</span>
-                <span class="bloodline-sub-cost" id="sub-tgrFer-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-tgrFer-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Ferocity</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-tgrFer">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-tgrFer-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Agility</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-tgrAgl">0</span>
-                <span class="bloodline-sub-cost" id="sub-tgrAgl-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-tgrAgl-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Agility</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-tgrAgl">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-tgrAgl-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Instinct</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-tgrIns">0</span>
-                <span class="bloodline-sub-cost" id="sub-tgrIns-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-tgrIns-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Instinct</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-tgrIns">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-tgrIns-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Fang</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-tgrFng">0</span>
-                <span class="bloodline-sub-cost" id="sub-tgrFng-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-tgrFng-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Fang</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-tgrFng">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-tgrFng-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
           </div>
@@ -405,8 +540,8 @@
             <span class="bloodline-name">Tortoise Blood</span>
           </div>
           <div class="bloodline-right">
+            <span class="bloodline-lv-badge" id="tortoise-lv-badge">Rank 0</span>
             <span class="bloodline-rank-badge" id="tortoise-rank-badge">Mortal</span>
-            <span class="bloodline-lv-badge" id="tortoise-lv-badge">Lv 0</span>
             <span class="bloodline-chevron" id="chev-tortoise">▾</span>
           </div>
         </div>
@@ -414,6 +549,10 @@
           <div class="bloodline-rank-row">
             <span class="bloodline-rank-label">Rank</span>
             <span class="bloodline-rank-name" id="tortoise-rank-name" style="color:#f87171">Mortal</span>
+          </div>
+          <div class="bloodline-lv-info-row">
+            <span class="bloodline-lv-info-label">Level</span>
+            <span class="bloodline-lv-info-val" id="tortoise-sublv">0</span>
           </div>
           <div class="bloodline-purity-wrap">
             <div class="bloodline-purity-row">
@@ -429,35 +568,55 @@
           </div>
           <div class="bloodline-stats">
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Defense</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-torDef">0</span>
-                <span class="bloodline-sub-cost" id="sub-torDef-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-torDef-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Defense</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-torDef">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-torDef-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Endurance</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-torEnd">0</span>
-                <span class="bloodline-sub-cost" id="sub-torEnd-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-torEnd-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Endurance</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-torEnd">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-torEnd-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Shell</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-torShl">0</span>
-                <span class="bloodline-sub-cost" id="sub-torShl-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-torShl-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Shell</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-torShl">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-torShl-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
             <div class="bloodline-stat">
-              <span class="bloodline-stat-name">Wisdom</span>
-              <div class="bloodline-stat-right">
-                <span class="bloodline-stat-val" id="sub-torWis">0</span>
-                <span class="bloodline-sub-cost" id="sub-torWis-cost">10 BP</span>
-                <button class="bloodline-sub-btn" id="sub-torWis-btn">+</button>
+              <div class="bloodline-stat-top">
+                <span class="bloodline-stat-name">Wisdom</span>
+                <div class="bloodline-stat-right">
+                  <span class="bloodline-stat-val" id="sub-torWis">0</span>
+                  <span class="bloodline-sub-cost">/ 1000</span>
+                </div>
+              </div>
+              <div class="bloodline-sub-input-row">
+                <input class="bloodline-sub-bp-input" id="sub-torWis-input" type="number" min="10" step="10" placeholder="BP → pts (10:1)">
+                <span class="bloodline-sub-hint">↵</span>
               </div>
             </div>
           </div>
@@ -469,59 +628,89 @@
 
   <script src="section.js"></script>
   <script>
-    // ── Bloodline rank tables (per bloodline, level-based) ────────────────────
+    // ── Overall bloodline rank (1–12, driven by average of 4 bloodline ranks) ─
+    const OVERALL_RANKS = [
+      { rank:  1, name: 'Dormant',          icon: '⬛', color: '#94a3b8' },
+      { rank:  2, name: 'Awakened',         icon: '🔴', color: '#fca5a5' },
+      { rank:  3, name: 'Blood Touched',    icon: '🩸', color: '#f87171' },
+      { rank:  4, name: 'Bloodborn',        icon: '💢', color: '#fb923c' },
+      { rank:  5, name: 'Crimson Vein',     icon: '🔥', color: '#f59e0b' },
+      { rank:  6, name: 'Scarlet Core',     icon: '⚡', color: '#fde68a' },
+      { rank:  7, name: 'Blood Sovereign',  icon: '👁️', color: '#34d399' },
+      { rank:  8, name: 'Void Blooded',     icon: '🌀', color: '#60a5fa' },
+      { rank:  9, name: 'Ancient Blood',    icon: '💠', color: '#818cf8' },
+      { rank: 10, name: 'Primordial',       icon: '👑', color: '#c084fc' },
+      { rank: 11, name: 'Blood Deity',      icon: '🌟', color: '#f43f5e' },
+      { rank: 12, name: 'True Bloodline',   icon: '✨', color: '#e9d5ff' },
+    ];
+
+    // rankIdx is 0-based array index; displayed rank = rankIdx + 1
+    function getOverallRank(rankIdx) {
+      return OVERALL_RANKS[Math.min(Math.max(rankIdx, 0), 11)];
+    }
     const BLOOD_RANKS = {
       dragon: [
-        { minLv:  0, name: 'Mortal',        color: '#94a3b8' },
-        { minLv:  5, name: 'Wyrmling',       color: '#a78bfa' },
-        { minLv: 10, name: 'Drake',          color: '#c084fc' },
-        { minLv: 20, name: 'Serpent',        color: '#818cf8' },
-        { minLv: 35, name: 'Elder Drake',    color: '#67e8f9' },
-        { minLv: 50, name: 'Dragon Knight',  color: '#f59e0b' },
-        { minLv: 65, name: 'Ancient Dragon', color: '#fb923c' },
-        { minLv: 80, name: 'Dragon Lord',    color: '#f43f5e' },
-        { minLv: 95, name: 'True Dragon',    color: '#fde68a' },
+        { rank:  1, name: 'Mortal',        color: '#94a3b8' },
+        { rank:  2, name: 'Wyrmling',      color: '#a78bfa' },
+        { rank:  3, name: 'Drake',         color: '#c084fc' },
+        { rank:  4, name: 'Serpent',       color: '#818cf8' },
+        { rank:  5, name: 'Elder Drake',   color: '#67e8f9' },
+        { rank:  6, name: 'Dragon Knight', color: '#60a5fa' },
+        { rank:  7, name: 'War Drake',     color: '#34d399' },
+        { rank:  8, name: 'Ancient Dragon',color: '#fde68a' },
+        { rank:  9, name: 'Dragon Lord',   color: '#fb923c' },
+        { rank: 10, name: 'Dragon King',   color: '#f59e0b' },
+        { rank: 11, name: 'Dragon God',    color: '#f43f5e' },
+        { rank: 12, name: 'True Dragon',   color: '#e9d5ff' },
       ],
       phoenix: [
-        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
-        { minLv:  5, name: 'Ember',          color: '#fca5a5' },
-        { minLv: 10, name: 'Flameling',      color: '#f87171' },
-        { minLv: 20, name: 'Ashborn',        color: '#fb923c' },
-        { minLv: 35, name: 'Pyre Walker',    color: '#f59e0b' },
-        { minLv: 50, name: 'Reborn',         color: '#fde68a' },
-        { minLv: 65, name: 'Eternal Flame',  color: '#c084fc' },
-        { minLv: 80, name: 'Undying',        color: '#f43f5e' },
-        { minLv: 95, name: 'True Phoenix',   color: '#e9d5ff' },
+        { rank:  1, name: 'Mortal',        color: '#94a3b8' },
+        { rank:  2, name: 'Ember',         color: '#fca5a5' },
+        { rank:  3, name: 'Flameling',     color: '#f87171' },
+        { rank:  4, name: 'Ashborn',       color: '#fb923c' },
+        { rank:  5, name: 'Pyre Walker',   color: '#f59e0b' },
+        { rank:  6, name: 'Reborn',        color: '#fde68a' },
+        { rank:  7, name: 'Flame Dancer',  color: '#34d399' },
+        { rank:  8, name: 'Eternal Flame', color: '#60a5fa' },
+        { rank:  9, name: 'Undying',       color: '#c084fc' },
+        { rank: 10, name: 'Ascendant',     color: '#818cf8' },
+        { rank: 11, name: 'Phoenix God',   color: '#f43f5e' },
+        { rank: 12, name: 'True Phoenix',  color: '#e9d5ff' },
       ],
       tiger: [
-        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
-        { minLv:  5, name: 'Cub',            color: '#fde68a' },
-        { minLv: 10, name: 'Stalker',        color: '#fb923c' },
-        { minLv: 20, name: 'Fang',           color: '#f59e0b' },
-        { minLv: 35, name: 'Blood Fang',     color: '#f87171' },
-        { minLv: 50, name: 'War Tiger',      color: '#dc2626' },
-        { minLv: 65, name: 'Apex Predator',  color: '#c084fc' },
-        { minLv: 80, name: 'Tiger Lord',     color: '#818cf8' },
-        { minLv: 95, name: 'True Tiger',     color: '#e9d5ff' },
+        { rank:  1, name: 'Mortal',        color: '#94a3b8' },
+        { rank:  2, name: 'Cub',           color: '#fde68a' },
+        { rank:  3, name: 'Stalker',       color: '#fb923c' },
+        { rank:  4, name: 'Fang',          color: '#f59e0b' },
+        { rank:  5, name: 'Blood Fang',    color: '#f87171' },
+        { rank:  6, name: 'War Tiger',     color: '#dc2626' },
+        { rank:  7, name: 'Shadow Fang',   color: '#818cf8' },
+        { rank:  8, name: 'Apex Predator', color: '#c084fc' },
+        { rank:  9, name: 'Tiger Lord',    color: '#60a5fa' },
+        { rank: 10, name: 'Tiger King',    color: '#34d399' },
+        { rank: 11, name: 'Tiger God',     color: '#f43f5e' },
+        { rank: 12, name: 'True Tiger',    color: '#e9d5ff' },
       ],
       tortoise: [
-        { minLv:  0, name: 'Mortal',         color: '#94a3b8' },
-        { minLv:  5, name: 'Hatchling',      color: '#6ee7b7' },
-        { minLv: 10, name: 'Shell Guard',    color: '#34d399' },
-        { minLv: 20, name: 'Iron Shell',     color: '#10b981' },
-        { minLv: 35, name: 'Stone Bastion',  color: '#67e8f9' },
-        { minLv: 50, name: 'Void Shell',     color: '#818cf8' },
-        { minLv: 65, name: 'Ancient Ward',   color: '#c084fc' },
-        { minLv: 80, name: 'Eternal Guard',  color: '#f59e0b' },
-        { minLv: 95, name: 'True Tortoise',  color: '#e9d5ff' },
+        { rank:  1, name: 'Mortal',        color: '#94a3b8' },
+        { rank:  2, name: 'Hatchling',     color: '#6ee7b7' },
+        { rank:  3, name: 'Shell Guard',   color: '#34d399' },
+        { rank:  4, name: 'Iron Shell',    color: '#10b981' },
+        { rank:  5, name: 'Stone Bastion', color: '#67e8f9' },
+        { rank:  6, name: 'Void Shell',    color: '#60a5fa' },
+        { rank:  7, name: 'Iron Bastion',  color: '#818cf8' },
+        { rank:  8, name: 'Ancient Ward',  color: '#c084fc' },
+        { rank:  9, name: 'Eternal Guard', color: '#f59e0b' },
+        { rank: 10, name: 'Tortoise King', color: '#fb923c' },
+        { rank: 11, name: 'Tortoise God',  color: '#f43f5e' },
+        { rank: 12, name: 'True Tortoise', color: '#e9d5ff' },
       ],
     };
 
-    function getBloodRank(bloodId, lv) {
-      const ranks = BLOOD_RANKS[bloodId];
-      let rank = ranks[0];
-      for (const r of ranks) { if (lv >= r.minLv) rank = r; else break; }
-      return rank;
+    // rankIdx is 0-based array index; displayed rank = rankIdx + 1
+    function getBloodRank(bloodId, rankIdx) {
+      const idx = Math.min(Math.max(rankIdx, 0), 11);
+      return BLOOD_RANKS[bloodId][idx];
     }
 
     // Bloodline definitions with their subcategories
@@ -544,29 +733,46 @@
       },
     ];
 
-    const SUB_MAX = 1000;
-    const SUB_BP_COST = 10; // flat cost always
+    const SUB_BP_COST  = 10;    // flat BP cost per +1 sub point
+    const SUB_MAX      = 1000;  // each sub category caps at this value
+    const MAX_RANK     = 11;    // maximum rank index (0–11), 12 total ranks
+    const LV_PER_RANK  = 1000 / 12; // ≈ 83.33 — sub level gained per completed rank
 
-    // Purity: each level = 5%, capped at 100%
-    function purity(lv) { return Math.min(lv * 5, 100); }
+    // Rank key stored per bloodline id
+    function getRankKey(id) { return id + 'Rank'; }
 
-    // Sub level = total points of all subs / number of subs (exact, no floor)
-    function subLevel(s, subs) {
-      const total = subs.reduce((sum, [sk]) => sum + Math.min(s[sk] || 0, SUB_MAX), 0);
-      return total / subs.length;
+    // Cycle average: average of all 4 subs in the current rank cycle (0–1000)
+    function cycleAvg(s, subs) {
+      return subs.reduce((sum, [sk]) => sum + Math.min(s[sk] || 0, SUB_MAX), 0) / subs.length;
     }
 
-    // Bloodline stored level = floor of sub level
-    function bloodlineLevel(s, subs) {
-      return Math.floor(subLevel(s, subs));
+    // Sub Level = completedRanks × (1000/12) + progress within current rank cycle
+    // Range: 0 → 1000 across all 12 ranks
+    function subLevel(s, subs, rankIdx) {
+      const progress = (cycleAvg(s, subs) / SUB_MAX) * LV_PER_RANK;
+      return Math.min(rankIdx * LV_PER_RANK + progress, 1000);
     }
 
-    // Overall level = sum of all derived bloodline levels
+    // Purity: progress within current rank cycle as %
+    function purity(s, subs, rankIdx) {
+      if (rankIdx >= MAX_RANK) return '100.0';
+      return ((cycleAvg(s, subs) / SUB_MAX) * 100).toFixed(1);
+    }
+
+    // Overall bloodline level = average sub level of all 4 bloodlines, max 1000
     function overallLv(s) {
-      return BLOODLINES.reduce((sum, b) => sum + bloodlineLevel(s, b.subs), 0);
+      const total = BLOODLINES.reduce((sum, b) => {
+        const rankIdx = Math.min(s[getRankKey(b.id)] || 0, MAX_RANK);
+        return sum + subLevel(s, b.subs, rankIdx);
+      }, 0);
+      return Math.min(Math.round(total / BLOODLINES.length), 1000);
     }
 
-    // Ratio: this bloodline's levels / total levels × 100
+    // Overall rank index = average of all 4 bloodline ranks (0–11)
+    function getOverallRankIdx(level) {
+      return Math.min(Math.floor(level / LV_PER_RANK), 11);
+    }
+
     function ratio(lv, total) {
       return total === 0 ? 0 : Math.round((lv / total) * 100);
     }
@@ -578,20 +784,30 @@
 
       document.getElementById('bp-balance').textContent           = bp;
       document.getElementById('blood-overall-lv').textContent     = tot;
-      document.getElementById('blood-overall-purity').textContent = purity(tot) + '%';
-      const maxLv = Math.max(...BLOODLINES.map(b => bloodlineLevel(s, b.subs)));
-      document.getElementById('blood-overall-ratio').textContent  = ratio(maxLv, tot) + '%';
+      const overallRankIdx = Math.min(
+        Math.floor(BLOODLINES.reduce((sum, b) => sum + (s[getRankKey(b.id)] || 0), 0) / BLOODLINES.length),
+        MAX_RANK
+      );
+      const maxIndivRank   = Math.max(...BLOODLINES.map(b => s[getRankKey(b.id)] || 0));
+      document.getElementById('blood-overall-purity').textContent = (((overallRankIdx + 1) / 12) * 100).toFixed(1) + '%';
+      document.getElementById('blood-overall-ratio').textContent  = ratio(maxIndivRank + 1, 12) + '%';
 
-      BLOODLINES.forEach(({ id, key, subs }) => {
-        const exact = subLevel(s, subs);
-        const lv    = Math.floor(exact);
-        if (s[key] !== lv) { s[key] = lv; saveState(s); }
+      // Overall rank badge
+      const overallRank  = getOverallRank(overallRankIdx);
+      const overallBadge = document.getElementById('blood-overall-rank-badge');
+      overallBadge.textContent       = `${overallRank.icon} ${overallRank.name}`;
+      overallBadge.style.color       = overallRank.color;
+      overallBadge.style.borderColor = overallRank.color + '88';
+      overallBadge.style.background  = overallRank.color + '18';
+      overallBadge.style.textShadow  = `0 0 10px ${overallRank.color}66`;
 
-        const pur  = purity(lv);
-        const rank = getBloodRank(id, lv);
-
-        // Progress bar: exact / SUB_MAX
-        const barPct = (exact / SUB_MAX) * 100;
+      BLOODLINES.forEach(({ id, subs }) => {
+        const rankKey  = getRankKey(id);
+        const rankIdx  = Math.min(s[rankKey] || 0, MAX_RANK);
+        const rank     = getBloodRank(id, rankIdx);
+        const lv       = subLevel(s, subs, rankIdx);
+        const barPct   = rankIdx >= MAX_RANK ? 100 : (cycleAvg(s, subs) / SUB_MAX) * 100;
+        const pur      = purity(s, subs, rankIdx);
 
         // Header badge
         const badge = document.getElementById(`${id}-rank-badge`);
@@ -606,39 +822,64 @@
         rankName.style.color      = rank.color;
         rankName.style.textShadow = `0 0 10px ${rank.color}88`;
 
-        document.getElementById(`${id}-lv-badge`).textContent   = `Lv ${lv}`;
+        document.getElementById(`${id}-lv-badge`).textContent   = `Rank ${rankIdx + 1}`;
+        document.getElementById(`${id}-sublv`).textContent      = lv.toFixed(2);
         document.getElementById(`${id}-purity`).textContent     = pur + '%';
         document.getElementById(`${id}-purity-bar`).style.width = pur + '%';
-        document.getElementById(`${id}-pct`).textContent        = exact % 1 === 0 ? exact.toFixed(0) : exact.toFixed(2);
+        const avg = cycleAvg(s, subs);
+        document.getElementById(`${id}-pct`).textContent        = rankIdx >= MAX_RANK
+          ? `${SUB_MAX} / ${SUB_MAX}`
+          : `${avg.toFixed(1)} / ${SUB_MAX}`;
         document.getElementById(`${id}-bar`).style.width        = Math.min(barPct, 100) + '%';
 
-        // Subcategory display + button state
+        // Subcategory display + input state
         subs.forEach(([sk]) => {
-          const subLv  = Math.min(s[sk] || 0, SUB_MAX);
-          const valEl  = document.getElementById(`sub-${sk}`);
-          const costEl = document.getElementById(`sub-${sk}-cost`);
-          const btn    = document.getElementById(`sub-${sk}-btn`);
-          if (valEl)  valEl.textContent  = subLv;
-          if (costEl) costEl.textContent = subLv >= SUB_MAX ? 'MAX' : `${SUB_BP_COST} BP`;
-          if (btn)    btn.disabled       = bp < SUB_BP_COST || subLv >= SUB_MAX;
+          const pts   = s[sk] || 0;
+          const atMax = rankIdx >= MAX_RANK || pts >= SUB_MAX;
+          const valEl = document.getElementById(`sub-${sk}`);
+          const input = document.getElementById(`sub-${sk}-input`);
+          if (valEl) valEl.textContent = pts;
+          if (input) input.disabled    = atMax;
         });
       });
     }
 
-    // Subcategory "+" button — spend BP, +1 to sub (capped at 1000); level auto-derives
-    BLOODLINES.forEach(({ key, subs }) => {
+    // Per-sub BP input — Enter converts BP → points for that specific sub only
+    BLOODLINES.forEach(({ id, subs }) => {
       subs.forEach(([sk]) => {
-        const btn = document.getElementById(`sub-${sk}-btn`);
-        if (!btn) return;
-        btn.addEventListener('click', () => {
-          const s    = loadState();
-          const lv   = s[sk] || 0;
-          if (lv >= SUB_MAX) return;
-          const cost = subBpCost(lv);
-          if ((s.bp || 0) < cost) return;
-          s.bp  -= cost;
-          s[sk]  = lv + 1;
-          s[key] = bloodlineLevel(s, subs);
+        const input = document.getElementById(`sub-${sk}-input`);
+        if (!input) return;
+
+        input.addEventListener('keydown', e => {
+          if (e.key !== 'Enter') return;
+
+          const s        = loadState();
+          const rankKey  = getRankKey(id);
+          const rankIdx  = s[rankKey] || 0;
+          if (rankIdx >= MAX_RANK) return;
+
+          const current = s[sk] || 0;
+          if (current >= SUB_MAX) return;
+
+          const bpAmount = Math.floor(Math.abs(parseInt(input.value, 10) || 0));
+          if (bpAmount < SUB_BP_COST) return;
+          if ((s.bp || 0) < bpAmount) return;
+
+          // Convert: 10 BP = 1 pt, cap at SUB_MAX
+          const pts     = Math.floor(bpAmount / SUB_BP_COST);
+          const bpSpent = pts * SUB_BP_COST;
+
+          s.bp  -= bpSpent;
+          s[sk]  = Math.min(current + pts, SUB_MAX);
+          input.value = '';
+
+          // If all 4 subs hit 1000 → rank up, reset all subs to 0
+          const allMaxed = subs.every(([subKey]) => (s[subKey] || 0) >= SUB_MAX);
+          if (allMaxed && rankIdx < MAX_RANK) {
+            s[rankKey] = rankIdx + 1;
+            subs.forEach(([subKey]) => { s[subKey] = 0; });
+          }
+
           saveState(s);
           render();
         });

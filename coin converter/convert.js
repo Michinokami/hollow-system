@@ -139,12 +139,6 @@ function renderStatus() {
   convMbMult.textContent = `${(state.mb || 0) + 1}`;
   convTcVal.textContent  = `${state.tc  || 0} TC`;
 
-  // Disable buttons based on cost
-  document.querySelectorAll('.conv-btn').forEach(btn => {
-    const cost = parseInt(btn.dataset.cost || btn.dataset.amt, 10);
-    btn.disabled = coins < cost;
-  });
-
   // Stats grid
   spStatAp.textContent       = state.ap  || 0;
   spStatSp.textContent       = state.sp  || 0;
@@ -164,34 +158,46 @@ function renderStatus() {
   spRpSub.textContent       = `Level ${state.level} of ${rank.maxLevel} in ${rank.name}`;
 }
 
-// ── Conversion buttons ────────────────────────────────────────────────────────
-// Cost per item for each type (VC per 1 unit)
-const CONV_COSTS = { ap: 1, sp: 1, bp: 2, dp: 3, cp: 5, mb: 20, tc: 10 };
-const CONV_LABELS = { ap: 'AP', sp: 'SP', bp: 'BP', dp: 'DP', cp: 'CP', mb: '×10 Boost', tc: 'TC' };
+// ── Conversion inputs — type VC amount, press Enter to convert ───────────────
+const CONV_RATES = {
+  ap: 1000,        // 1,000 VC = 1 AP
+  sp: 10000,       // 10,000 VC = 1 SP
+  bp: 100000,      // 100,000 VC = 1 BP
+  dp: 1000000,     // 1,000,000 VC = 1 DP
+  cp: 10000000,    // 10,000,000 VC = 1 CP
+  mb: 20,          // 20 VC = 1 Mining Boost stack
+  tc: 10,          // 10 VC = 1 TC
+};
 
-document.querySelectorAll('.conv-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const type = btn.dataset.type;
-    const amt  = parseInt(btn.dataset.amt, 10);
-    const cost = parseInt(btn.dataset.cost || btn.dataset.amt, 10);
-    const s    = loadState();
+['ap','sp','bp','dp','cp','mb','tc'].forEach(type => {
+  const input = document.getElementById(`conv-${type}-input`);
+  if (!input) return;
 
-    if ((s.voidCoins || 0) < cost) return;
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
 
-    s.voidCoins -= cost;
+    const s         = loadState();
+    const coins     = s.voidCoins || 0;
+    const vcAmount  = Math.floor(Math.abs(parseInt(input.value, 10) || 0));
+    const rate      = CONV_RATES[type];
+
+    if (vcAmount < rate) return;          // minimum 1 unit worth
+    if (coins < vcAmount) return;         // not enough VC
+
+    // How many units can we buy with the entered VC?
+    const units = Math.floor(vcAmount / rate);
+    const spent = units * rate;
+
+    s.voidCoins -= spent;
     if (type === 'mb') {
-      s.mb = (s.mb || 0) + amt; // each purchase adds 1 stack of ×10
+      s.mb = (s.mb || 0) + units;
     } else {
-      s[type] = (s[type] || 0) + amt;
+      s[type] = (s[type] || 0) + units;
     }
 
+    input.value = '';
     localStorage.setItem('voidState', JSON.stringify(s));
     renderStatus();
-
-    // Brief flash on button
-    const orig = btn.textContent;
-    btn.textContent = '✓';
-    setTimeout(() => { btn.textContent = orig; }, 700);
   });
 });
 

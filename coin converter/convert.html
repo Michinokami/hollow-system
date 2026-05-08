@@ -103,9 +103,8 @@
           </div>
           <span class="conv-current" id="conv-ap-val" style="color:#60a5fa">0 AP</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="ap" data-amt="1"  data-cost="1000"  style="--c:#3b82f6">+1</button>
-            <button class="conv-btn" data-type="ap" data-amt="5"  data-cost="5000"  style="--c:#3b82f6">+5</button>
-            <button class="conv-btn" data-type="ap" data-amt="10" data-cost="10000" style="--c:#3b82f6">+10</button>
+            <input class="conv-input" id="conv-ap-input" type="number" min="1000" step="1000" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -121,9 +120,8 @@
           </div>
           <span class="conv-current" id="conv-sp-val" style="color:#a78bfa">0 SP</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="sp" data-amt="1"  data-cost="10000"  style="--c:#7c3aed">+1</button>
-            <button class="conv-btn" data-type="sp" data-amt="5"  data-cost="50000"  style="--c:#7c3aed">+5</button>
-            <button class="conv-btn" data-type="sp" data-amt="10" data-cost="100000" style="--c:#7c3aed">+10</button>
+            <input class="conv-input" id="conv-sp-input" type="number" min="10000" step="10000" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -139,9 +137,8 @@
           </div>
           <span class="conv-current" id="conv-bp-val" style="color:#f87171">0 BP</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="bp" data-amt="1"  data-cost="100000"  style="--c:#dc2626">+1</button>
-            <button class="conv-btn" data-type="bp" data-amt="5"  data-cost="500000"  style="--c:#dc2626">+5</button>
-            <button class="conv-btn" data-type="bp" data-amt="10" data-cost="1000000" style="--c:#dc2626">+10</button>
+            <input class="conv-input" id="conv-bp-input" type="number" min="100000" step="100000" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -157,9 +154,8 @@
           </div>
           <span class="conv-current" id="conv-dp-val" style="color:#34d399">0 DP</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="dp" data-amt="1"  data-cost="1000000"  style="--c:#059669">+1</button>
-            <button class="conv-btn" data-type="dp" data-amt="5"  data-cost="5000000"  style="--c:#059669">+5</button>
-            <button class="conv-btn" data-type="dp" data-amt="10" data-cost="10000000" style="--c:#059669">+10</button>
+            <input class="conv-input" id="conv-dp-input" type="number" min="1000000" step="1000000" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -175,9 +171,8 @@
           </div>
           <span class="conv-current" id="conv-cp-val" style="color:#fde68a">0 CP</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="cp" data-amt="1"  data-cost="10000000"  style="--c:#d97706">+1</button>
-            <button class="conv-btn" data-type="cp" data-amt="5"  data-cost="50000000"  style="--c:#d97706">+5</button>
-            <button class="conv-btn" data-type="cp" data-amt="10" data-cost="100000000" style="--c:#d97706">+10</button>
+            <input class="conv-input" id="conv-cp-input" type="number" min="10000000" step="10000000" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -193,7 +188,8 @@
           </div>
           <span class="conv-current" id="conv-mb-val" style="color:#fb923c">×<span id="conv-mb-mult">1</span></span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="mb" data-amt="1" data-cost="20" style="--c:#ea580c">Buy ×10</button>
+            <input class="conv-input" id="conv-mb-input" type="number" min="20" step="20" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
         <div class="conv-divider"></div>
@@ -209,9 +205,8 @@
           </div>
           <span class="conv-current" id="conv-tc-val" style="color:#e879f9">0 TC</span>
           <div class="conv-actions">
-            <button class="conv-btn" data-type="tc" data-amt="1"  data-cost="10"  style="--c:#a21caf">+1</button>
-            <button class="conv-btn" data-type="tc" data-amt="5"  data-cost="50"  style="--c:#a21caf">+5</button>
-            <button class="conv-btn" data-type="tc" data-amt="10" data-cost="100" style="--c:#a21caf">+10</button>
+            <input class="conv-input" id="conv-tc-input" type="number" min="10" step="10" placeholder="VC amount">
+            <span class="conv-input-hint">↵ Enter</span>
           </div>
         </div>
 

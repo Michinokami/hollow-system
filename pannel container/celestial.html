@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../dashboard.css" />
   <link rel="stylesheet" href="section.css" />
   <style>
+    /* ── Celestial header ── */
     .cel-header {
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(15,8,35,0.8);
@@ -21,259 +22,541 @@
     .cel-overall-lv {
       display: flex; flex-direction: column; align-items: center;
       background: rgba(253,230,138,0.1); border: 1px solid rgba(253,230,138,0.3);
-      border-radius: 10px; padding: 8px 16px;
+      border-radius: 10px; padding: 6px 14px;
     }
-    .cel-overall-num   { font-size: 2rem; font-weight: 900; color: #fde68a; line-height: 1; text-shadow: 0 0 14px rgba(253,230,138,0.5); }
+    .cel-overall-num   { font-size: 1.8rem; font-weight: 900; color: #fde68a; line-height: 1; text-shadow: 0 0 14px rgba(253,230,138,0.5); }
     .cel-overall-label { font-size: 0.52rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
 
-    .cel-group {
-      background: rgba(15,8,35,0.72);
+    /* ── Sub level + rank panel ── */
+    .cel-overall-panel {
+      background: rgba(15,8,35,0.75);
       border: 1px solid rgba(253,230,138,0.2);
       border-radius: var(--radius); overflow: hidden;
     }
-    .cel-group-header {
+    .cel-overall-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: rgba(253,230,138,0.05);
-      border-bottom: 1px solid rgba(253,230,138,0.15);
-      cursor: pointer; user-select: none;
-    }
-    .cel-group-header:hover { background: rgba(253,230,138,0.1); }
-    .cel-group-left  { display: flex; align-items: center; gap: 8px; }
-    .cel-group-icon  { font-size: 1.1rem; }
-    .cel-group-name  { font-size: 0.85rem; font-weight: 700; color: var(--text); }
-    .cel-group-lv    { font-size: 0.72rem; color: #fde68a; font-weight: 700; }
-    .cel-group-right { display: flex; align-items: center; gap: 10px; }
-    .cel-group-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.3s; }
-    .cel-group-chevron.open { transform: rotate(180deg); }
-
-    .cel-group-body { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
-    .cel-group-body.open { max-height: 300px; opacity: 1; }
-
-    .cel-lv-row {
-      display: flex; align-items: center; gap: 10px;
       padding: 10px 14px; border-bottom: 1px solid rgba(253,230,138,0.1);
     }
-    .cel-lv-bar-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .cel-lv-bar-info { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
-    .cel-lv-bar-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
-    .cel-lv-bar-fill  { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #fde68a); border-radius: 50px; box-shadow: 0 0 6px rgba(253,230,138,0.5); transition: width 0.4s ease; }
-    .cel-lv-btn {
-      background: rgba(253,230,138,0.12); border: 1px solid rgba(253,230,138,0.4);
-      border-radius: 7px; color: #fde68a; font-size: 0.7rem; font-weight: 700;
-      padding: 5px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
+    .cel-overall-row:last-child { border-bottom: none; }
+    .cel-overall-row-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cel-overall-row-val   { font-size: 1.3rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 10px rgba(253,230,138,0.5); }
+    .cel-rank-badge {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 3px 12px; border-radius: 50px;
+      border: 1px solid rgba(253,230,138,0.4);
+      background: rgba(253,230,138,0.1); color: #fde68a;
+      transition: all 0.3s; white-space: nowrap;
     }
-    .cel-lv-btn:hover:not(:disabled) { background: rgba(253,230,138,0.25); transform: translateY(-1px); }
-    .cel-lv-btn:active { transform: scale(0.93); }
-    .cel-lv-btn:disabled { opacity: 0.28; cursor: not-allowed; transform: none; }
+    .cel-sublv-bar-wrap { display: flex; flex-direction: column; gap: 4px; flex: 1; margin-left: 12px; }
+    .cel-sublv-bar-info { display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--muted); }
+    .cel-sublv-bar-track { height: 5px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
+    .cel-sublv-bar-fill  { height: 100%; width: 0%; background: linear-gradient(90deg,#b45309,#fde68a); border-radius: 50px; box-shadow: 0 0 6px rgba(253,230,138,0.4); transition: width 0.4s ease; }
+    .cel-rankup-btn {
+      display: none; margin-left: 10px;
+      padding: 4px 14px; font-size: 0.72rem; font-weight: 800;
+      color: #0f0823;
+      background: linear-gradient(135deg,#fde68a,#b45309);
+      border: none; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 0 12px rgba(253,230,138,0.5);
+      animation: cel-rankup-pulse 1.2s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .cel-rankup-btn.visible { display: inline-block; }
+    @keyframes cel-rankup-pulse {
+      0%,100% { box-shadow: 0 0 10px rgba(253,230,138,0.5); }
+      50%      { box-shadow: 0 0 22px rgba(253,230,138,0.9); }
+    }
 
-    .cel-sub-stats {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-      background: rgba(253,230,138,0.08);
+    /* ── Category card ── */
+    .cel-card {
+      background: rgba(15,8,35,0.75);
+      border: 1px solid rgba(253,230,138,0.25);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color 0.2s;
     }
-    .cel-sub-stat {
+    .cel-card:hover { border-color: rgba(253,230,138,0.5); }
+    .cel-card-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 14px; background: rgba(15,8,35,0.6);
-      flex-wrap: wrap; gap: 4px;
+      padding: 12px 14px; background: rgba(253,230,138,0.05);
+      border-bottom: 1px solid rgba(253,230,138,0.12);
+      cursor: pointer; user-select: none;
     }
+    .cel-card-header:hover { background: rgba(253,230,138,0.1); }
+    .cel-card-left  { display: flex; align-items: center; gap: 10px; }
+    .cel-card-icon  { font-size: 1.3rem; }
+    .cel-card-name  { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .cel-card-right { display: flex; align-items: center; gap: 8px; }
+    .cel-card-lv-badge {
+      font-size: 0.68rem; font-weight: 700; color: var(--muted);
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px; padding: 2px 8px;
+    }
+    .cel-card-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.3s; }
+    .cel-card-chevron.open { transform: rotate(180deg); }
+    .cel-card-body { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
+    .cel-card-body.open { max-height: 400px; opacity: 1; }
+
+    /* Bar row */
+    .cel-bar-row {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 8px 14px; border-bottom: 1px solid rgba(253,230,138,0.1);
+    }
+    .cel-bar-info  { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
+    .cel-bar-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
+    .cel-bar-fill  { height: 100%; width: 0%; background: linear-gradient(90deg,#b45309,#fde68a); border-radius: 50px; box-shadow: 0 0 6px rgba(253,230,138,0.5); transition: width 0.4s ease; }
+
+    /* Sub-stat grid */
+    .cel-sub-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(253,230,138,0.08); }
+    .cel-sub-stat  { display: flex; flex-direction: column; padding: 8px 14px; background: rgba(15,8,35,0.6); gap: 5px; }
+    .cel-sub-top   { display: flex; align-items: center; justify-content: space-between; }
     .cel-sub-name  { font-size: 0.72rem; color: var(--muted); }
-    .cel-sub-val   { font-size: 0.9rem; font-weight: 900; color: #fde68a; text-shadow: 0 0 8px rgba(253,230,138,0.4); }
-    .cel-sub-right { display: flex; align-items: center; gap: 8px; }
-    .cel-sub-cost  { font-size: 0.58rem; color: var(--muted); }
-    .cel-sub-btn {
-      background: rgba(253,230,138,0.12); border: 1px solid rgba(253,230,138,0.35);
-      border-radius: 6px; color: #fde68a; font-size: 0.6rem; font-weight: 700;
-      padding: 3px 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
+    .cel-sub-val   { font-size: 0.9rem; font-weight: 800; color: #fde68a; }
+    .cel-sub-input-row { display: flex; align-items: center; gap: 6px; }
+    .cel-sub-cp-input {
+      flex: 1;
+      background: rgba(253,230,138,0.08); border: 1px solid rgba(253,230,138,0.3);
+      border-radius: 6px; color: #fde68a; font-size: 0.68rem; font-weight: 700;
+      padding: 4px 8px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .cel-sub-btn:hover:not(:disabled) { background: rgba(253,230,138,0.25); transform: translateY(-1px); }
-    .cel-sub-btn:active { transform: scale(0.93); }
-    .cel-sub-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+    .cel-sub-cp-input:focus { border-color: #fde68a; box-shadow: 0 0 6px rgba(253,230,138,0.25); }
+    .cel-sub-cp-input::placeholder { color: rgba(253,230,138,0.3); font-weight: 400; }
+    .cel-sub-cp-input:disabled { opacity: 0.3; cursor: not-allowed; }
+    .cel-sub-hint { font-size: 0.55rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
   </style>
 </head>
-<body>
-  <div class="particles" id="particles"></div>
-  <div class="card" id="card">
-    <div class="bg-scene"></div><div class="bg-rune"></div><div class="bg-vignette"></div>
-    <div class="lightning l1"></div><div class="lightning l2"></div>
-    <div class="border-frame">
-      <div class="corner-gem gem-tl"></div><div class="corner-gem gem-tr"></div>
-      <div class="corner-gem gem-bl"></div><div class="corner-gem gem-br"></div>
-      <div class="edge-gem edge-top"></div><div class="edge-gem edge-bot"></div>
+  <body>
+    <div class="particles" id="particles"></div>
+    <div class="card" id="card">
+      <div class="bg-scene"></div><div class="bg-rune"></div><div class="bg-vignette"></div>
+      <div class="lightning l1"></div><div class="lightning l2"></div>
+      <div class="border-frame">
+        <div class="corner-gem gem-tl"></div><div class="corner-gem gem-tr"></div>
+        <div class="corner-gem gem-bl"></div><div class="corner-gem gem-br"></div>
+        <div class="edge-gem edge-top"></div><div class="edge-gem edge-bot"></div>
+      </div>
+
+      <div class="sec-content">
+        <div class="sec-header">
+          <a class="sec-back" href="status.html">← Back</a>
+          <h1 class="sec-title">CELESTIAL SECTION</h1>
+          <span class="sec-title-sub">Divine Power</span>
+        </div>
+
+        <!-- CP Balance -->
+        <div class="sec-balance" style="border-color:rgba(253,230,138,0.4)">
+          <div class="sec-balance-left">
+            <span class="sec-balance-icon">⭐</span>
+            <div>
+              <div class="sec-balance-label">Celestial Points</div>
+              <div class="sec-balance-val" id="cp-balance" style="color:#fde68a">0</div>
+            </div>
+          </div>
+          <span class="sec-balance-tag">CP available</span>
+        </div>
+
+        <!-- Overall header -->
+        <div class="cel-header">
+          <div class="cel-header-left">
+            <span class="cel-header-icon">✨</span>
+            <div>
+              <div class="cel-header-title">DIVINE STAT</div>
+              <div class="cel-header-sub">Overall divine level</div>
+            </div>
+          </div>
+          <div class="cel-overall-lv">
+            <span class="cel-overall-num" id="cel-overall-lv">0</span>
+            <span class="cel-overall-label">Level</span>
+          </div>
+        </div>
+
+        <!-- Sub Level + Rank panel -->
+        <div class="cel-overall-panel">
+          <div class="cel-overall-row">
+            <span class="cel-overall-row-label">Sub Level</span>
+            <span class="cel-overall-row-val" id="cel-sublv">0</span>
+          </div>
+          <div class="cel-overall-row" style="gap:0">
+            <span class="cel-overall-row-label">Rank</span>
+            <span class="cel-rank-badge" id="cel-rank-badge">🌱 Rank 1</span>
+            <button class="cel-rankup-btn" id="cel-rankup-btn" onclick="doCelRankUp()">▲ RANK UP</button>
+            <div class="cel-sublv-bar-wrap">
+              <div class="cel-sublv-bar-info">
+                <span id="cel-rank-name" style="font-weight:700;color:#fde68a">Mortal Touched</span>
+                <span id="cel-sublv-pct">0 / 1000</span>
+              </div>
+              <div class="cel-sublv-bar-track"><div class="cel-sublv-bar-fill" id="cel-sublv-bar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TER — Territory -->
+        <div class="cel-card">
+          <div class="cel-card-header" onclick="toggleCel('ter')">
+            <div class="cel-card-left">
+              <span class="cel-card-icon">🗺️</span>
+              <span class="cel-card-name">Territory</span>
+            </div>
+            <div class="cel-card-right">
+              <span class="cel-card-lv-badge" id="ter-lv-badge">Lv 0</span>
+              <span class="cel-card-chevron" id="chev-ter">▾</span>
+            </div>
+          </div>
+          <div class="cel-card-body" id="body-ter">
+            <div class="cel-bar-row">
+              <div class="cel-bar-info"><span>Level</span><span id="ter-pct">0 / 1000</span></div>
+              <div class="cel-bar-track"><div class="cel-bar-fill" id="ter-bar"></div></div>
+            </div>
+            <div class="cel-sub-stats">
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Land</span><span class="cel-sub-val" id="sub-cTerLnd">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cTerLnd-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Shrine</span><span class="cel-sub-val" id="sub-cTerShr">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cTerShr-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Realm</span><span class="cel-sub-val" id="sub-cTerRlm">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cTerRlm-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Boundary</span><span class="cel-sub-val" id="sub-cTerBnd">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cTerBnd-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUT — Authority -->
+        <div class="cel-card">
+          <div class="cel-card-header" onclick="toggleCel('aut')">
+            <div class="cel-card-left">
+              <span class="cel-card-icon">⚖️</span>
+              <span class="cel-card-name">Authority</span>
+            </div>
+            <div class="cel-card-right">
+              <span class="cel-card-lv-badge" id="aut-lv-badge">Lv 0</span>
+              <span class="cel-card-chevron" id="chev-aut">▾</span>
+            </div>
+          </div>
+          <div class="cel-card-body" id="body-aut">
+            <div class="cel-bar-row">
+              <div class="cel-bar-info"><span>Level</span><span id="aut-pct">0 / 1000</span></div>
+              <div class="cel-bar-track"><div class="cel-bar-fill" id="aut-bar"></div></div>
+            </div>
+            <div class="cel-sub-stats">
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Command</span><span class="cel-sub-val" id="sub-cAutCmd">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cAutCmd-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Law</span><span class="cel-sub-val" id="sub-cAutLaw">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cAutLaw-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Judgment</span><span class="cel-sub-val" id="sub-cAutJdg">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cAutJdg-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Will</span><span class="cel-sub-val" id="sub-cAutWll">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cAutWll-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIV — Divinity -->
+        <div class="cel-card">
+          <div class="cel-card-header" onclick="toggleCel('div')">
+            <div class="cel-card-left">
+              <span class="cel-card-icon">🌟</span>
+              <span class="cel-card-name">Divinity</span>
+            </div>
+            <div class="cel-card-right">
+              <span class="cel-card-lv-badge" id="div-lv-badge">Lv 0</span>
+              <span class="cel-card-chevron" id="chev-div">▾</span>
+            </div>
+          </div>
+          <div class="cel-card-body" id="body-div">
+            <div class="cel-bar-row">
+              <div class="cel-bar-info"><span>Level</span><span id="div-pct">0 / 1000</span></div>
+              <div class="cel-bar-track"><div class="cel-bar-fill" id="div-bar"></div></div>
+            </div>
+            <div class="cel-sub-stats">
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Aura</span><span class="cel-sub-val" id="sub-cDivAur">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cDivAur-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Miracle</span><span class="cel-sub-val" id="sub-cDivMrc">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cDivMrc-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Oracle</span><span class="cel-sub-val" id="sub-cDivOrc">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cDivOrc-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Sanctity</span><span class="cel-sub-val" id="sub-cDivSct">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cDivSct-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOL — Followers -->
+        <div class="cel-card">
+          <div class="cel-card-header" onclick="toggleCel('fol')">
+            <div class="cel-card-left">
+              <span class="cel-card-icon">🙏</span>
+              <span class="cel-card-name">Followers</span>
+            </div>
+            <div class="cel-card-right">
+              <span class="cel-card-lv-badge" id="fol-lv-badge">Lv 0</span>
+              <span class="cel-card-chevron" id="chev-fol">▾</span>
+            </div>
+          </div>
+          <div class="cel-card-body" id="body-fol">
+            <div class="cel-bar-row">
+              <div class="cel-bar-info"><span>Level</span><span id="fol-pct">0 / 1000</span></div>
+              <div class="cel-bar-track"><div class="cel-bar-fill" id="fol-bar"></div></div>
+            </div>
+            <div class="cel-sub-stats">
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Faith</span><span class="cel-sub-val" id="sub-cFolFth">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cFolFth-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Devotion</span><span class="cel-sub-val" id="sub-cFolDvt">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cFolDvt-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Prayer</span><span class="cel-sub-val" id="sub-cFolPry">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cFolPry-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+              <div class="cel-sub-stat">
+                <div class="cel-sub-top"><span class="cel-sub-name">Offering</span><span class="cel-sub-val" id="sub-cFolOff">0</span></div>
+                <div class="cel-sub-input-row">
+                  <input class="cel-sub-cp-input" id="sub-cFolOff-input" type="number" min="10" step="10" placeholder="CP → pts (10:1)">
+                  <span class="cel-sub-hint">↵</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="sec-content">
-      <div class="sec-header">
-        <a class="sec-back" href="status.html">← Back</a>
-        <h1 class="sec-title">CELESTIAL SECTION</h1>
-        <span class="sec-title-sub">Divine Power</span>
-      </div>
+    <script src="section.js"></script>
+    <script>
+      const CEL_SUB_MAX     = 1000;
+      const CEL_SUB_CP_COST = 10;   // 10 CP = 1 pt
+      const CEL_MAX_RANK    = 15;   // 0–15 = 16 ranks
+      const CEL_LV_PER_RANK = 1000;
 
-      <!-- CP Balance -->
-      <div class="sec-balance" style="border-color:rgba(253,230,138,0.4)">
-        <div class="sec-balance-left">
-          <span class="sec-balance-icon">⭐</span>
-          <div>
-            <div class="sec-balance-label">Celestial Points</div>
-            <div class="sec-balance-val" id="cp-balance" style="color:#fde68a">0</div>
-          </div>
-        </div>
-        <span class="sec-balance-tag">CP available</span>
-      </div>
+      const CEL_RANKS = [
+        { name: 'Mortal Touched',  icon: '🌱', color: '#94a3b8' },
+        { name: 'Spirit Blessed',  icon: '💫', color: '#6ee7b7' },
+        { name: 'Sacred Vessel',   icon: '🕊️', color: '#34d399' },
+        { name: 'Divine Initiate', icon: '✨', color: '#10b981' },
+        { name: 'Celestial Acolyte', icon: '🌙', color: '#67e8f9' },
+        { name: 'Heavenly Envoy',  icon: '🌠', color: '#22d3ee' },
+        { name: 'Astral Warden',   icon: '🔯', color: '#60a5fa' },
+        { name: 'Seraph',          icon: '👼', color: '#3b82f6' },
+        { name: 'Archangel',       icon: '⚡', color: '#818cf8' },
+        { name: 'Divine Herald',   icon: '📯', color: '#a78bfa' },
+        { name: 'Celestial Lord',  icon: '👑', color: '#c084fc' },
+        { name: 'Sovereign Deity', icon: '🌟', color: '#e879f9' },
+        { name: 'Primordial God',  icon: '🔥', color: '#f59e0b' },
+        { name: 'Eternal Divine',  icon: '♾️', color: '#fb923c' },
+        { name: 'Transcendent',    icon: '🌌', color: '#f43f5e' },
+        { name: 'Absolute',        icon: '☀️', color: '#fde68a' },
+      ];
 
-      <!-- DIVINE STAT overall -->
-      <div class="cel-header">
-        <div class="cel-header-left">
-          <span class="cel-header-icon">✨</span>
-          <div>
-            <div class="cel-header-title">DIVINE STAT</div>
-            <div class="cel-header-sub">Overall divine level</div>
-          </div>
-        </div>
-        <div class="cel-overall-lv">
-          <span class="cel-overall-num" id="cel-overall-lv">0</span>
-          <span class="cel-overall-label">Level</span>
-        </div>
-      </div>
+      // 4 categories, each with 4 sub-stats
+      const CEL_CATS = [
+        {
+          id: 'ter', name: 'Territory',
+          subs: [['cTerLnd','Land'],['cTerShr','Shrine'],['cTerRlm','Realm'],['cTerBnd','Boundary']]
+        },
+        {
+          id: 'aut', name: 'Authority',
+          subs: [['cAutCmd','Command'],['cAutLaw','Law'],['cAutJdg','Judgment'],['cAutWll','Will']]
+        },
+        {
+          id: 'div', name: 'Divinity',
+          subs: [['cDivAur','Aura'],['cDivMrc','Miracle'],['cDivOrc','Oracle'],['cDivSct','Sanctity']]
+        },
+        {
+          id: 'fol', name: 'Followers',
+          subs: [['cFolFth','Faith'],['cFolDvt','Devotion'],['cFolPry','Prayer'],['cFolOff','Offering']]
+        },
+      ];
 
-      <!-- Divine group -->
-      <div class="cel-group">
-        <div class="cel-group-header" onclick="toggleCel()">
-          <div class="cel-group-left">
-            <span class="cel-group-icon">👼</span>
-            <span class="cel-group-name">Divine</span>
-          </div>
-          <div class="cel-group-right">
-            <span class="cel-group-lv" id="cel-lv-badge">Lv 0</span>
-            <span class="cel-group-chevron" id="chev-cel">▾</span>
-          </div>
-        </div>
-        <div class="cel-group-body" id="body-cel">
-          <div class="cel-lv-row">
-            <div class="cel-lv-bar-wrap">
-              <div class="cel-lv-bar-info">
-                <span id="cel-cost-label">Cost: 10 CP</span>
-                <span id="cel-pct">0%</span>
-              </div>
-              <div class="cel-lv-bar-track"><div class="cel-lv-bar-fill" id="cel-bar"></div></div>
-            </div>
-            <button class="cel-lv-btn" id="cel-btn">Level Up</button>
-          </div>
-          <div class="cel-sub-stats">
-            <div class="cel-sub-stat">
-              <span class="cel-sub-name">TER</span>
-              <div class="cel-sub-right">
-                <span class="cel-sub-val" id="sub-ter">0</span>
-                <span class="cel-sub-cost" id="sub-cTer-cost">10 CP</span>
-                <button class="cel-sub-btn" id="sub-cTer-btn">+</button>
-              </div>
-            </div>
-            <div class="cel-sub-stat">
-              <span class="cel-sub-name">AUT</span>
-              <div class="cel-sub-right">
-                <span class="cel-sub-val" id="sub-aut">0</span>
-                <span class="cel-sub-cost" id="sub-cAut-cost">10 CP</span>
-                <button class="cel-sub-btn" id="sub-cAut-btn">+</button>
-              </div>
-            </div>
-            <div class="cel-sub-stat">
-              <span class="cel-sub-name">DIV</span>
-              <div class="cel-sub-right">
-                <span class="cel-sub-val" id="sub-div">0</span>
-                <span class="cel-sub-cost" id="sub-cDiv-cost">10 CP</span>
-                <button class="cel-sub-btn" id="sub-cDiv-btn">+</button>
-              </div>
-            </div>
-            <div class="cel-sub-stat">
-              <span class="cel-sub-name">FOL</span>
-              <div class="cel-sub-right">
-                <span class="cel-sub-val" id="sub-fol">0</span>
-                <span class="cel-sub-cost" id="sub-cFol-cost">10 CP</span>
-                <button class="cel-sub-btn" id="sub-cFol-btn">+</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      const ALL_CEL_SUBS = CEL_CATS.flatMap(c => c.subs.map(([sk]) => sk));
 
-    </div>
-  </div>
+      // Category level = average of its 4 sub-stat points (0–1000)
+      function celCatLv(s, subs) {
+        const total = subs.reduce((sum, [sk]) => sum + (s[sk] || 0), 0);
+        return Math.min(total / 4, CEL_SUB_MAX);
+      }
 
-  <script src="section.js"></script>
-  <script>
-    // Celestial subcategories
-    const CEL_SUBS = [
-      { sk: 'cTer', elId: 'sub-ter' },
-      { sk: 'cAut', elId: 'sub-aut' },
-      { sk: 'cDiv', elId: 'sub-div' },
-      { sk: 'cFol', elId: 'sub-fol' },
-    ];
+      // Sub level = average of all 4 category levels (0–1000)
+      function celSubLv(s) {
+        const total = CEL_CATS.reduce((sum, c) => sum + celCatLv(s, c.subs), 0);
+        return Math.min(total / CEL_CATS.length, CEL_SUB_MAX);
+      }
 
-    // Sub cost: (currentLv + 1) * 10 — same scaling as category
-    function subCpCost(currentLv) { return (currentLv + 1) * 10; }
+      // Overall level = (rankIdx × 1000 + subLevel) / 16  →  max 1000
+      function celOverallLv(rankIdx, subLv) {
+        return ((rankIdx * CEL_LV_PER_RANK) + subLv) / CEL_RANKS.length;
+      }
 
-    function render() {
-      const s    = loadState();
-      const cp   = s.cp || 0;
-      const lv   = s.divineStatLv || 0;
-      const cost = levelUpCost(lv + 1);
-      const pct  = Math.min((cp / cost) * 100, 100);
+      function render() {
+        const s  = loadState();
+        const cp = s.cp || 0;
 
-      document.getElementById('cp-balance').textContent     = cp;
-      document.getElementById('cel-overall-lv').textContent = lv;
-      document.getElementById('cel-lv-badge').textContent   = `Lv ${lv}`;
-      document.getElementById('cel-cost-label').textContent = `Cost: ${cost} CP`;
-      document.getElementById('cel-pct').textContent        = pct.toFixed(0) + '%';
-      document.getElementById('cel-bar').style.width        = pct + '%';
-      document.getElementById('cel-btn').disabled           = cp < cost;
+        document.getElementById('cp-balance').textContent = cp;
 
-      // Sub-stats
-      CEL_SUBS.forEach(({ sk, elId }) => {
-        const subLv   = s[sk] || 0;
-        const subCost = subCpCost(subLv);
-        document.getElementById(elId).textContent             = subLv;
-        document.getElementById(`sub-${sk}-cost`).textContent = `${subCost} CP`;
-        document.getElementById(`sub-${sk}-btn`).disabled     = cp < subCost;
-      });
-    }
+        const subLv   = celSubLv(s);
+        const rankIdx = Math.min(s.celestialRank || 0, CEL_MAX_RANK);
+        const rank    = rankIdx + 1;
+        const rankData = CEL_RANKS[rankIdx];
+        const atMax   = rankIdx >= CEL_MAX_RANK;
+        const canRankUp = !atMax && subLv >= CEL_LV_PER_RANK;
 
-    // "Level Up" — +1 to divine level AND all 4 subs
-    document.getElementById('cel-btn').addEventListener('click', () => {
-      const s    = loadState();
-      const lv   = s.divineStatLv || 0;
-      const cost = levelUpCost(lv + 1);
-      if ((s.cp || 0) < cost) return;
-      s.cp           -= cost;
-      s.divineStatLv  = lv + 1;
-      CEL_SUBS.forEach(({ sk }) => { s[sk] = (s[sk] || 0) + 1; });
-      saveState(s);
-      render();
-    });
+        const overallLv = celOverallLv(rankIdx, subLv);
+        document.getElementById('cel-overall-lv').textContent = overallLv.toFixed(2);
+        document.getElementById('cel-sublv').textContent      = subLv.toFixed(2);
 
-    // Sub "+" buttons — spend CP on just that sub, +1 to divine level
-    CEL_SUBS.forEach(({ sk }) => {
-      document.getElementById(`sub-${sk}-btn`).addEventListener('click', () => {
-        const s    = loadState();
-        const lv   = s[sk] || 0;
-        const cost = subCpCost(lv);
-        if ((s.cp || 0) < cost) return;
-        s.cp           -= cost;
-        s[sk]           = lv + 1;
-        s.divineStatLv  = (s.divineStatLv || 0) + 1;
+        document.getElementById('cel-rank-badge').textContent   = `${rankData.icon} Rank ${rank} - ${rankData.name}`;
+        document.getElementById('cel-rank-badge').style.color       = rankData.color;
+        document.getElementById('cel-rank-badge').style.borderColor = rankData.color + '88';
+        document.getElementById('cel-rank-badge').style.background  = rankData.color + '18';
+        document.getElementById('cel-rank-name').textContent    = rankData.name;
+        document.getElementById('cel-rank-name').style.color    = rankData.color;
+        document.getElementById('cel-sublv-pct').textContent    = `${subLv.toFixed(1)} / ${CEL_LV_PER_RANK}`;
+        document.getElementById('cel-sublv-bar').style.width    = Math.min((subLv / CEL_LV_PER_RANK) * 100, 100) + '%';
+
+        document.getElementById('cel-rankup-btn').classList.toggle('visible', canRankUp);
+
+        CEL_CATS.forEach(({ id, subs }) => {
+          const lv     = celCatLv(s, subs);
+          const barPct = (lv / CEL_SUB_MAX) * 100;
+
+          document.getElementById(`${id}-lv-badge`).textContent = `Lv ${lv.toFixed(1)}`;
+          document.getElementById(`${id}-pct`).textContent      = `${lv.toFixed(1)} / 1000`;
+          document.getElementById(`${id}-bar`).style.width      = Math.min(barPct, 100) + '%';
+
+          subs.forEach(([sk]) => {
+            const pts   = s[sk] || 0;
+            const atMax = pts >= CEL_SUB_MAX;
+            const valEl = document.getElementById(`sub-${sk}`);
+            const input = document.getElementById(`sub-${sk}-input`);
+            if (valEl) valEl.textContent = pts;
+            if (input) input.disabled    = atMax;
+          });
+        });
+      }
+
+      // Rank Up — resets all sub-stat points, increments stored rank
+      function doCelRankUp() {
+        const s = loadState();
+        if ((s.celestialRank || 0) >= CEL_MAX_RANK) return;
+        if (celSubLv(s) < CEL_LV_PER_RANK) return;
+        s.celestialRank = (s.celestialRank || 0) + 1;
+        ALL_CEL_SUBS.forEach(sk => { s[sk] = 0; });
         saveState(s);
         render();
+      }
+
+      // CP input handler — Enter to convert CP → pts
+      CEL_CATS.forEach(({ subs }) => {
+        subs.forEach(([sk]) => {
+          const input = document.getElementById(`sub-${sk}-input`);
+          if (!input) return;
+          input.addEventListener('keydown', e => {
+            if (e.key !== 'Enter') return;
+            const s       = loadState();
+            const current = s[sk] || 0;
+            if (current >= CEL_SUB_MAX) return;
+
+            const cpAmount = Math.floor(Math.abs(parseInt(input.value, 10) || 0));
+            if (cpAmount <= 0) return;
+
+            const maxAffordable = Math.floor((s.cp || 0) / CEL_SUB_CP_COST);
+            if (maxAffordable <= 0) return;
+
+            const requested = Math.floor(cpAmount / CEL_SUB_CP_COST);
+            const pts       = Math.min(requested, maxAffordable, CEL_SUB_MAX - current);
+            if (pts <= 0) return;
+
+            s.cp  -= pts * CEL_SUB_CP_COST;
+            s[sk]  = current + pts;
+            input.value = '';
+
+            saveState(s);
+            render();
+          });
+        });
       });
-    });
 
-    function toggleCel() {
-      const body = document.getElementById('body-cel');
-      const chev = document.getElementById('chev-cel');
-      body.classList.toggle('open');
-      chev.classList.toggle('open', body.classList.contains('open'));
-    }
+      // Collapse toggle
+      function toggleCel(id) {
+        const body = document.getElementById(`body-${id}`);
+        const chev = document.getElementById(`chev-${id}`);
+        body.classList.toggle('open');
+        chev.classList.toggle('open', body.classList.contains('open'));
+      }
 
-    render();
-    setInterval(render, 500);
-  </script>
-</body>
+      render();
+      setInterval(render, 500);
+    </script>
+  </body>
 </html>

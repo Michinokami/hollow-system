@@ -137,8 +137,8 @@ function burst(color) {
 }
 
 // ── VP ticker (background) ────────────────────────────────────────────────────
-// 1000 coins per second = 1,000,000 pts per second = 1000 pts per ms
-const BASE_VP_RATE = 1000; // pts per ms
+// 1,000,000 coins per microsecond = 1e12 pts per ms
+const BASE_VP_RATE = 1e12; // pts per ms
 let lastTime = null, vpAccum = 0;
 let miningPaused = true; // starts paused
 
@@ -247,6 +247,8 @@ skullBtn.addEventListener('click', () => {
                   othLv: 0,   spiritMag: 0, summoner: 0, special: 0,
                   craftLv: 0, alchemy: 0, tailor: 0, forger: 0,
                   dragonLv: 0, phoenixLv: 0, tigerLv: 0, tortoiseLv: 0,
+                  dragonLvRank: 0, phoenixLvRank: 0, tigerLvRank: 0, tortoiseLvRank: 0,
+  dragonLvRank: 0, phoenixLvRank: 0, tigerLvRank: 0, tortoiseLvRank: 0,
                   drgStr: 0, drgScl: 0, drgBrt: 0, drgDom: 0,
                   phxReb: 0, phxFlm: 0, phxAsc: 0, phxRad: 0,
                   tgrFer: 0, tgrAgl: 0, tgrIns: 0, tgrFng: 0,

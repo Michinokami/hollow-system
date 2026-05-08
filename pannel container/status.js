@@ -12,7 +12,7 @@ const RANKS = [
 ];
 
 const VC_POINTS_PER_COIN = 1000;
-const BASE_VP_RATE       = 1000; // pts per ms — 1000 coins/sec
+const BASE_VP_RATE       = 1e12; // pts per ms — 1,000,000 coins/µs
 
 function getRankInfo(level) {
   const rank = RANKS.find(r => level >= r.minLevel && level <= r.maxLevel) || RANKS[RANKS.length - 1];

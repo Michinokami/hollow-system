@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../dashboard.css" />
   <link rel="stylesheet" href="section.css" />
   <style>
+    /* ── Domain header ── */
     .domain-header {
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(15,8,35,0.8);
@@ -18,79 +19,135 @@
     .domain-header-icon  { font-size: 1.8rem; filter: drop-shadow(0 0 8px rgba(52,211,153,0.5)); }
     .domain-header-title { font-size: 1rem; font-weight: 900; color: #34d399; letter-spacing: 0.1em; text-transform: uppercase; }
     .domain-header-sub   { font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+    .domain-overall-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .domain-overall-lv {
       display: flex; flex-direction: column; align-items: center;
       background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
-      border-radius: 10px; padding: 8px 16px;
+      border-radius: 10px; padding: 6px 14px;
     }
-    .domain-overall-num   { font-size: 2rem; font-weight: 900; color: #34d399; line-height: 1; text-shadow: 0 0 14px rgba(52,211,153,0.5); }
+    .domain-overall-num   { font-size: 1.8rem; font-weight: 900; color: #34d399; line-height: 1; text-shadow: 0 0 14px rgba(52,211,153,0.5); }
     .domain-overall-label { font-size: 0.52rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
 
-    /* Domain group */
-    .domain-group {
-      background: rgba(15,8,35,0.72);
-      border: 1px solid rgba(52,211,153,0.2);
+    /* ── Category card ── */
+    .domain-card {
+      background: rgba(15,8,35,0.75);
+      border: 1px solid rgba(52,211,153,0.25);
       border-radius: var(--radius); overflow: hidden;
+      transition: border-color 0.2s;
     }
-    .domain-group-header {
+    .domain-card:hover { border-color: rgba(52,211,153,0.5); }
+
+    .domain-card-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: rgba(52,211,153,0.06);
-      border-bottom: 1px solid rgba(52,211,153,0.15);
+      padding: 12px 14px; background: rgba(52,211,153,0.05);
+      border-bottom: 1px solid rgba(52,211,153,0.12);
       cursor: pointer; user-select: none;
     }
-    .domain-group-header:hover { background: rgba(52,211,153,0.1); }
-    .domain-group-left  { display: flex; align-items: center; gap: 8px; }
-    .domain-group-icon  { font-size: 1.1rem; }
-    .domain-group-name  { font-size: 0.85rem; font-weight: 700; color: var(--text); }
-    .domain-group-lv    { font-size: 0.72rem; color: #34d399; font-weight: 700; }
-    .domain-group-right { display: flex; align-items: center; gap: 10px; }
-    .domain-group-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.3s; }
-    .domain-group-chevron.open { transform: rotate(180deg); }
-
-    .domain-group-body { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
-    .domain-group-body.open { max-height: 300px; opacity: 1; }
-
-    .domain-lv-row {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 14px; border-bottom: 1px solid rgba(52,211,153,0.1);
+    .domain-card-header:hover { background: rgba(52,211,153,0.1); }
+    .domain-card-left  { display: flex; align-items: center; gap: 10px; }
+    .domain-card-icon  { font-size: 1.3rem; }
+    .domain-card-name  { font-size: 0.9rem; font-weight: 800; color: var(--text); }
+    .domain-card-right { display: flex; align-items: center; gap: 8px; }
+    .domain-card-lv-badge {
+      font-size: 0.68rem; font-weight: 700; color: var(--muted);
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px; padding: 2px 8px;
     }
-    .domain-lv-bar-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .domain-lv-bar-info { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
-    .domain-lv-bar-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
-    .domain-lv-bar-fill  { height: 100%; width: 0%; background: #34d399; border-radius: 50px; box-shadow: 0 0 6px rgba(52,211,153,0.5); transition: width 0.4s ease; }
-    .domain-lv-btn {
-      background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.4);
-      border-radius: 7px; color: #6ee7b7; font-size: 0.7rem; font-weight: 700;
-      padding: 5px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .domain-lv-btn:hover:not(:disabled) { background: rgba(52,211,153,0.28); transform: translateY(-1px); }
-    .domain-lv-btn:active { transform: scale(0.93); }
-    .domain-lv-btn:disabled { opacity: 0.28; cursor: not-allowed; transform: none; }
+    .domain-card-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.3s; }
+    .domain-card-chevron.open { transform: rotate(180deg); }
 
-    /* Sub-stats */
+    .domain-card-body { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
+    .domain-card-body.open { max-height: 400px; opacity: 1; }
+
+    /* Level info row */
+    .domain-lv-info-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-bottom: 1px solid rgba(52,211,153,0.1);
+      background: rgba(52,211,153,0.04);
+    }
+    .domain-lv-info-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .domain-lv-info-val   { font-size: 1.4rem; font-weight: 900; color: #34d399; line-height: 1; text-shadow: 0 0 12px rgba(52,211,153,0.5); }
+    /* Progress bar row */
+    .domain-bar-row {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 8px 14px; border-bottom: 1px solid rgba(52,211,153,0.1);
+    }
+    .domain-bar-info  { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
+    .domain-bar-track { height: 6px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
+    .domain-bar-fill  { height: 100%; width: 0%; background: #34d399; border-radius: 50px; box-shadow: 0 0 6px rgba(52,211,153,0.5); transition: width 0.4s ease; }
+
+    /* Sub-stat grid */
     .domain-sub-stats {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
       background: rgba(52,211,153,0.08);
     }
     .domain-sub-stat {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 14px; background: rgba(15,8,35,0.6);
-      flex-wrap: wrap; gap: 4px;
+      display: flex; flex-direction: column;
+      padding: 8px 14px; background: rgba(15,8,35,0.6); gap: 5px;
     }
+    .domain-sub-top   { display: flex; align-items: center; justify-content: space-between; }
     .domain-sub-name  { font-size: 0.72rem; color: var(--muted); }
-    .domain-sub-val   { font-size: 0.9rem; font-weight: 900; color: #34d399; text-shadow: 0 0 8px rgba(52,211,153,0.4); }
-    .domain-sub-right { display: flex; align-items: center; gap: 8px; }
-    .domain-sub-cost  { font-size: 0.58rem; color: var(--muted); }
-    .domain-sub-btn {
-      background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
-      border-radius: 6px; color: #6ee7b7; font-size: 0.6rem; font-weight: 700;
-      padding: 3px 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
+    .domain-sub-val   { font-size: 0.9rem; font-weight: 800; color: #34d399; }
+    .domain-sub-input-row { display: flex; align-items: center; gap: 6px; }
+    .domain-sub-dp-input {
+      flex: 1;
+      background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 6px; color: #6ee7b7; font-size: 0.68rem; font-weight: 700;
+      padding: 4px 8px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .domain-sub-btn:hover:not(:disabled) { background: rgba(52,211,153,0.25); transform: translateY(-1px); }
-    .domain-sub-btn:active { transform: scale(0.93); }
-    .domain-sub-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: none; }
+    .domain-sub-dp-input:focus { border-color: #34d399; box-shadow: 0 0 6px rgba(52,211,153,0.25); }
+    .domain-sub-dp-input::placeholder { color: rgba(52,211,153,0.3); font-weight: 400; }
+    .domain-sub-dp-input:disabled { opacity: 0.3; cursor: not-allowed; }
+    .domain-sub-hint { font-size: 0.55rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* ── Overall sub level + rank panel ── */
+    .domain-overall-panel {
+      background: rgba(15,8,35,0.75);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .domain-overall-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(52,211,153,0.1);
+    }
+    .domain-overall-row:last-child { border-bottom: none; }
+    .domain-overall-row-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .domain-overall-row-val   { font-size: 1.3rem; font-weight: 900; color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,0.5); }
+    .domain-rank-badge {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 3px 12px; border-radius: 50px;
+      border: 1px solid rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.1);
+      color: #6ee7b7;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .domain-sublv-bar-wrap { display: flex; flex-direction: column; gap: 4px; flex: 1; margin-left: 12px; }
+    .domain-sublv-bar-info { display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--muted); }
+    .domain-sublv-bar-track { height: 5px; background: rgba(255,255,255,0.04); border-radius: 50px; overflow: hidden; }
+    .domain-sublv-bar-fill  { height: 100%; width: 0%; background: linear-gradient(90deg,#10b981,#34d399); border-radius: 50px; box-shadow: 0 0 6px rgba(52,211,153,0.4); transition: width 0.4s ease; }
+
+    .domain-rankup-btn {
+      display: none;
+      margin-left: 10px;
+      padding: 4px 14px;
+      font-size: 0.72rem; font-weight: 800;
+      color: #0f0823;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border: none; border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(52,211,153,0.5);
+      animation: rankup-pulse 1.2s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .domain-rankup-btn.visible { display: inline-block; }
+    @keyframes rankup-pulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(52,211,153,0.5); }
+      50%       { box-shadow: 0 0 22px rgba(52,211,153,0.9); }
+    }
   </style>
 </head>
 <body>
@@ -123,7 +180,7 @@
         <span class="sec-balance-tag">DP available</span>
       </div>
 
-      <!-- DOMAIN STAT overall -->
+      <!-- Overall header -->
       <div class="domain-header">
         <div class="domain-header-left">
           <span class="domain-header-icon">🌐</span>
@@ -132,66 +189,228 @@
             <div class="domain-header-sub">Overall territory level</div>
           </div>
         </div>
-        <div class="domain-overall-lv">
-          <span class="domain-overall-num" id="domain-overall-lv">0</span>
-          <span class="domain-overall-label">Level</span>
+        <div class="domain-overall-right">
+          <div class="domain-overall-lv">
+            <span class="domain-overall-num" id="domain-overall-lv">0</span>
+            <span class="domain-overall-label">Level</span>
+          </div>
         </div>
       </div>
 
-      <!-- Domain group -->
-      <div class="domain-group">
-        <div class="domain-group-header" onclick="toggleDomain()">
-          <div class="domain-group-left">
-            <span class="domain-group-icon">🏰</span>
-            <span class="domain-group-name">Domain</span>
-          </div>
-          <div class="domain-group-right">
-            <span class="domain-group-lv" id="domain-lv-badge">Lv 0</span>
-            <span class="domain-group-chevron" id="chev-domain">▾</span>
+      <!-- Sub Level + Rank panel -->
+      <div class="domain-overall-panel">
+        <div class="domain-overall-row">
+          <span class="domain-overall-row-label">Sub Level</span>
+          <span class="domain-overall-row-val" id="domain-sublv">0</span>
+        </div>
+        <div class="domain-overall-row" style="gap:0">
+          <span class="domain-overall-row-label">Rank</span>
+          <span class="domain-rank-badge" id="domain-rank-badge">🌱 Seedling</span>
+          <button class="domain-rankup-btn" id="domain-rankup-btn" onclick="doRankUp()">▲ RANK UP</button>
+          <div class="domain-sublv-bar-wrap">
+            <div class="domain-sublv-bar-info">
+              <span id="domain-rank-name" style="font-weight:700;color:#34d399">Seedling</span>
+              <span id="domain-sublv-pct">0 / 1000</span>
+            </div>
+            <div class="domain-sublv-bar-track"><div class="domain-sublv-bar-fill" id="domain-sublv-bar"></div></div>
           </div>
         </div>
-        <div class="domain-group-body" id="body-domain">
-          <div class="domain-lv-row">
-            <div class="domain-lv-bar-wrap">
-              <div class="domain-lv-bar-info">
-                <span id="domain-cost-label">Cost: 10 DP</span>
-                <span id="domain-pct">0%</span>
-              </div>
-              <div class="domain-lv-bar-track"><div class="domain-lv-bar-fill" id="domain-bar"></div></div>
-            </div>
-            <button class="domain-lv-btn" id="domain-btn">Level Up</button>
+      </div>
+
+      <!-- STR — Strength -->
+      <div class="domain-card">
+        <div class="domain-card-header" onclick="toggleDomain('str')">
+          <div class="domain-card-left">
+            <span class="domain-card-icon">⚔️</span>
+            <span class="domain-card-name">Strength</span>
+          </div>
+          <div class="domain-card-right">
+            <span class="domain-card-lv-badge" id="str-lv-badge">Lv 0</span>
+            <span class="domain-card-chevron" id="chev-str">▾</span>
+          </div>
+        </div>
+        <div class="domain-card-body" id="body-str">
+          <div class="domain-bar-row">
+            <div class="domain-bar-info"><span>Level</span><span id="str-pct">0 / 1000</span></div>
+            <div class="domain-bar-track"><div class="domain-bar-fill" id="str-bar"></div></div>
           </div>
           <div class="domain-sub-stats">
             <div class="domain-sub-stat">
-              <span class="domain-sub-name">STR</span>
-              <div class="domain-sub-right">
-                <span class="domain-sub-val" id="sub-dstr">0</span>
-                <span class="domain-sub-cost" id="sub-dStr-cost">10 DP</span>
-                <button class="domain-sub-btn" id="sub-dStr-btn">+</button>
+              <div class="domain-sub-top"><span class="domain-sub-name">Fortification</span><span class="domain-sub-val" id="sub-dFort">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dFort-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
               </div>
             </div>
             <div class="domain-sub-stat">
-              <span class="domain-sub-name">RES</span>
-              <div class="domain-sub-right">
-                <span class="domain-sub-val" id="sub-res">0</span>
-                <span class="domain-sub-cost" id="sub-dRes-cost">10 DP</span>
-                <button class="domain-sub-btn" id="sub-dRes-btn">+</button>
+              <div class="domain-sub-top"><span class="domain-sub-name">Garrison</span><span class="domain-sub-val" id="sub-dGarr">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dGarr-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
               </div>
             </div>
             <div class="domain-sub-stat">
-              <span class="domain-sub-name">GRT</span>
-              <div class="domain-sub-right">
-                <span class="domain-sub-val" id="sub-grt">0</span>
-                <span class="domain-sub-cost" id="sub-dGrt-cost">10 DP</span>
-                <button class="domain-sub-btn" id="sub-dGrt-btn">+</button>
+              <div class="domain-sub-top"><span class="domain-sub-name">Walls</span><span class="domain-sub-val" id="sub-dWall">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dWall-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
               </div>
             </div>
             <div class="domain-sub-stat">
-              <span class="domain-sub-name">DEV</span>
-              <div class="domain-sub-right">
-                <span class="domain-sub-val" id="sub-dev">0</span>
-                <span class="domain-sub-cost" id="sub-dDev-cost">10 DP</span>
-                <button class="domain-sub-btn" id="sub-dDev-btn">+</button>
+              <div class="domain-sub-top"><span class="domain-sub-name">Arsenal</span><span class="domain-sub-val" id="sub-dArs">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dArs-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RES — Resources -->
+      <div class="domain-card">
+        <div class="domain-card-header" onclick="toggleDomain('res')">
+          <div class="domain-card-left">
+            <span class="domain-card-icon">💰</span>
+            <span class="domain-card-name">Resources</span>
+          </div>
+          <div class="domain-card-right">
+            <span class="domain-card-lv-badge" id="res-lv-badge">Lv 0</span>
+            <span class="domain-card-chevron" id="chev-res">▾</span>
+          </div>
+        </div>
+        <div class="domain-card-body" id="body-res">
+          <div class="domain-bar-row">
+            <div class="domain-bar-info"><span>Level</span><span id="res-pct">0 / 1000</span></div>
+            <div class="domain-bar-track"><div class="domain-bar-fill" id="res-bar"></div></div>
+          </div>
+          <div class="domain-sub-stats">
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Gold</span><span class="domain-sub-val" id="sub-dGold">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dGold-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Wood</span><span class="domain-sub-val" id="sub-dWood">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dWood-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Stone</span><span class="domain-sub-val" id="sub-dSton">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dSton-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Food</span><span class="domain-sub-val" id="sub-dFood">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dFood-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRT — Growth -->
+      <div class="domain-card">
+        <div class="domain-card-header" onclick="toggleDomain('grt')">
+          <div class="domain-card-left">
+            <span class="domain-card-icon">🌱</span>
+            <span class="domain-card-name">Growth</span>
+          </div>
+          <div class="domain-card-right">
+            <span class="domain-card-lv-badge" id="grt-lv-badge">Lv 0</span>
+            <span class="domain-card-chevron" id="chev-grt">▾</span>
+          </div>
+        </div>
+        <div class="domain-card-body" id="body-grt">
+          <div class="domain-bar-row">
+            <div class="domain-bar-info"><span>Level</span><span id="grt-pct">0 / 1000</span></div>
+            <div class="domain-bar-track"><div class="domain-bar-fill" id="grt-bar"></div></div>
+          </div>
+          <div class="domain-sub-stats">
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Population</span><span class="domain-sub-val" id="sub-dPop">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dPop-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Expansion</span><span class="domain-sub-val" id="sub-dExp">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dExp-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Culture</span><span class="domain-sub-val" id="sub-dCult">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dCult-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Influence</span><span class="domain-sub-val" id="sub-dInfl">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dInfl-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEV — Development -->
+      <div class="domain-card">
+        <div class="domain-card-header" onclick="toggleDomain('dev')">
+          <div class="domain-card-left">
+            <span class="domain-card-icon">🏗️</span>
+            <span class="domain-card-name">Development</span>
+          </div>
+          <div class="domain-card-right">
+            <span class="domain-card-lv-badge" id="dev-lv-badge">Lv 0</span>
+            <span class="domain-card-chevron" id="chev-dev">▾</span>
+          </div>
+        </div>
+        <div class="domain-card-body" id="body-dev">
+          <div class="domain-bar-row">
+            <div class="domain-bar-info"><span>Level</span><span id="dev-pct">0 / 1000</span></div>
+            <div class="domain-bar-track"><div class="domain-bar-fill" id="dev-bar"></div></div>
+          </div>
+          <div class="domain-sub-stats">
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Infrastructure</span><span class="domain-sub-val" id="sub-dInfr">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dInfr-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Technology</span><span class="domain-sub-val" id="sub-dTech">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dTech-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Trade</span><span class="domain-sub-val" id="sub-dTrad">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dTrad-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
+              </div>
+            </div>
+            <div class="domain-sub-stat">
+              <div class="domain-sub-top"><span class="domain-sub-name">Magic</span><span class="domain-sub-val" id="sub-dMag">0</span></div>
+              <div class="domain-sub-input-row">
+                <input class="domain-sub-dp-input" id="sub-dMag-input" type="number" min="10" step="10" placeholder="DP → pts (10:1)">
+                <span class="domain-sub-hint">↵</span>
               </div>
             </div>
           </div>
@@ -203,73 +422,176 @@
 
   <script src="section.js"></script>
   <script>
-    // Domain subcategories
-    const DOMAIN_SUBS = [
-      { sk: 'dStr', elId: 'sub-dstr' },
-      { sk: 'dRes', elId: 'sub-res'  },
-      { sk: 'dGrt', elId: 'sub-grt'  },
-      { sk: 'dDev', elId: 'sub-dev'  },
+    const SUB_MAX     = 1000;
+    const SUB_DP_COST = 10;   // 10 DP = 1 pt
+    const MAX_DOMAIN_RANK = 15; // 0–15 = 16 ranks
+
+    // 16 domain ranks — lowest to highest (index 0 = Rank 1, index 15 = Rank 16)
+    const DOMAIN_RANKS = [
+      { name: 'Clan Patriarch', icon: '👴', color: '#94a3b8' },
+      { name: 'Village Chief',  icon: '🏘️', color: '#6ee7b7' },
+      { name: 'Town Head',      icon: '🏘️', color: '#34d399' },
+      { name: 'City Mayor',     icon: '🏙️', color: '#10b981' },
+      { name: 'Baronet',        icon: '🛡️', color: '#67e8f9' },
+      { name: 'Baron',          icon: '⚜️', color: '#22d3ee' },
+      { name: 'Viscount',       icon: '🏰', color: '#60a5fa' },
+      { name: 'Count',          icon: '🔵', color: '#3b82f6' },
+      { name: 'Earl',           icon: '💎', color: '#818cf8' },
+      { name: 'Marquis',        icon: '🌀', color: '#a78bfa' },
+      { name: 'Duke',           icon: '⚔️', color: '#c084fc' },
+      { name: 'Grand Prince',   icon: '👑', color: '#e879f9' },
+      { name: 'Archduke',       icon: '🌟', color: '#f59e0b' },
+      { name: 'Grand Duke',     icon: '🔥', color: '#fb923c' },
+      { name: 'King',           icon: '♛',  color: '#f43f5e' },
+      { name: 'Emperor',        icon: '✨', color: '#e9d5ff' },
     ];
 
-    // Sub cost: (currentLv + 1) * 10 — same scaling as category
-    function subDpCost(currentLv) { return (currentLv + 1) * 10; }
+    // 1 rank = 1000 sub levels
+    const LV_PER_DOMAIN_RANK = 1000;
+
+    // Category definitions
+    const DOMAIN_CATS = [
+      {
+        id: 'str', name: 'Strength',
+        subs: [['dFort','Fortification'],['dGarr','Garrison'],['dWall','Walls'],['dArs','Arsenal']]
+      },
+      {
+        id: 'res', name: 'Resources',
+        subs: [['dGold','Gold'],['dWood','Wood'],['dSton','Stone'],['dFood','Food']]
+      },
+      {
+        id: 'grt', name: 'Growth',
+        subs: [['dPop','Population'],['dExp','Expansion'],['dCult','Culture'],['dInfl','Influence']]
+      },
+      {
+        id: 'dev', name: 'Development',
+        subs: [['dInfr','Infrastructure'],['dTech','Technology'],['dTrad','Trade'],['dMag','Magic']]
+      },
+    ];
+
+    // Level = total sub category points divided by 4
+    function catSubLevel(s, subs) {
+      const total = subs.reduce((sum, [sk]) => sum + (s[sk] || 0), 0);
+      return Math.min(total / 4, SUB_MAX);
+    }
+
+    // Sub level = average of all 4 category levels (0–1000)
+    // 1 rank = 1000 sub levels (rank 1 reached at sub level 1000)
+    function overallDomainSubLv(s) {
+      const total = DOMAIN_CATS.reduce((sum, c) => sum + catSubLevel(s, c.subs), 0);
+      return Math.min(total / DOMAIN_CATS.length, SUB_MAX);
+    }
+
+    // All sub-stat keys — reset on rank up
+    const ALL_DOMAIN_SUBS = DOMAIN_CATS.flatMap(c => c.subs.map(([sk]) => sk));
 
     function render() {
-      const s    = loadState();
-      const dp   = s.dp || 0;
-      const lv   = s.domainStatLv || 0;
-      const cost = levelUpCost(lv + 1);
-      const pct  = Math.min((dp / cost) * 100, 100);
+      const s  = loadState();
+      const dp = s.dp || 0;
 
-      document.getElementById('dp-balance').textContent        = dp;
-      document.getElementById('domain-overall-lv').textContent = lv;
-      document.getElementById('domain-lv-badge').textContent   = `Lv ${lv}`;
-      document.getElementById('domain-cost-label').textContent = `Cost: ${cost} DP`;
-      document.getElementById('domain-pct').textContent        = pct.toFixed(0) + '%';
-      document.getElementById('domain-bar').style.width        = pct + '%';
-      document.getElementById('domain-btn').disabled           = dp < cost;
+      document.getElementById('dp-balance').textContent = dp;
 
-      // Sub-stats
-      DOMAIN_SUBS.forEach(({ sk, elId }) => {
-        const subLv   = s[sk] || 0;
-        const subCost = subDpCost(subLv);
-        document.getElementById(elId).textContent              = subLv;
-        document.getElementById(`sub-${sk}-cost`).textContent  = `${subCost} DP`;
-        document.getElementById(`sub-${sk}-btn`).disabled      = dp < subCost;
+      // Sub level = average of all 4 category levels (0–1000)
+      const subLv    = overallDomainSubLv(s);
+
+      // Rank comes from stored state, not derived from sub level
+      const rankIdx  = Math.min(s.domainRank || 0, MAX_DOMAIN_RANK);
+      const rank     = rankIdx + 1;
+      const rankData = DOMAIN_RANKS[rankIdx];
+      const atMaxRank = rankIdx >= MAX_DOMAIN_RANK;
+      const canRankUp = !atMaxRank && subLv >= LV_PER_DOMAIN_RANK;
+
+      // Overall level = (rank × 1000 + sub level) / 16  →  max 1000 at rank 16 + sub 1000
+      const overallLv = ((rankIdx * LV_PER_DOMAIN_RANK) + subLv) / DOMAIN_RANKS.length;
+      document.getElementById('domain-overall-lv').textContent = overallLv.toFixed(2);
+
+      document.getElementById('domain-sublv').textContent      = subLv.toFixed(2);
+      document.getElementById('domain-rank-badge').textContent = `${rankData.icon} Rank ${rank} - ${rankData.name}`;
+      document.getElementById('domain-rank-badge').style.color       = rankData.color;
+      document.getElementById('domain-rank-badge').style.borderColor = rankData.color + '88';
+      document.getElementById('domain-rank-badge').style.background  = rankData.color + '18';
+      document.getElementById('domain-rank-name').textContent  = rankData.name;
+      document.getElementById('domain-rank-name').style.color  = rankData.color;
+      document.getElementById('domain-sublv-pct').textContent  = `${subLv.toFixed(1)} / ${LV_PER_DOMAIN_RANK}`;
+      document.getElementById('domain-sublv-bar').style.width  = Math.min((subLv / LV_PER_DOMAIN_RANK) * 100, 100) + '%';
+
+      // Show rank-up button only when sub level = 1000 and not at max rank
+      const rankUpBtn = document.getElementById('domain-rankup-btn');
+      rankUpBtn.classList.toggle('visible', canRankUp);
+
+      DOMAIN_CATS.forEach(({ id, subs }) => {
+        const lv     = catSubLevel(s, subs);
+        const barPct = (lv / SUB_MAX) * 100;
+
+        document.getElementById(`${id}-lv-badge`).textContent = `Lv ${lv.toFixed(1)}`;
+        document.getElementById(`${id}-pct`).textContent      = `${lv.toFixed(1)} / 1000`;
+        document.getElementById(`${id}-bar`).style.width      = Math.min(barPct, 100) + '%';
+
+        subs.forEach(([sk]) => {
+          const pts   = s[sk] || 0;
+          const atMax = pts >= SUB_MAX;
+          const valEl = document.getElementById(`sub-${sk}`);
+          const input = document.getElementById(`sub-${sk}-input`);
+          if (valEl) valEl.textContent = pts;
+          if (input) input.disabled    = atMax;
+        });
       });
     }
 
-    // "Level Up" — +1 to domain level AND all 4 subs
-    document.getElementById('domain-btn').addEventListener('click', () => {
-      const s    = loadState();
-      const lv   = s.domainStatLv || 0;
-      const cost = levelUpCost(lv + 1);
-      if ((s.dp || 0) < cost) return;
-      s.dp           -= cost;
-      s.domainStatLv  = lv + 1;
-      DOMAIN_SUBS.forEach(({ sk }) => { s[sk] = (s[sk] || 0) + 1; });
+    // Rank Up — resets all sub-stat points to 0, increments stored rank
+    function doRankUp() {
+      const s = loadState();
+      const rankIdx = s.domainRank || 0;
+      if (rankIdx >= MAX_DOMAIN_RANK) return;
+      const subLv = overallDomainSubLv(s);
+      if (subLv < LV_PER_DOMAIN_RANK) return;
+
+      // Increment rank
+      s.domainRank = rankIdx + 1;
+      // Reset all sub-stat points to 0
+      ALL_DOMAIN_SUBS.forEach(sk => { s[sk] = 0; });
+
       saveState(s);
       render();
-    });
+    }
 
-    // Sub "+" buttons — spend DP on just that sub, +1 to domain level
-    DOMAIN_SUBS.forEach(({ sk }) => {
-      document.getElementById(`sub-${sk}-btn`).addEventListener('click', () => {
-        const s    = loadState();
-        const lv   = s[sk] || 0;
-        const cost = subDpCost(lv);
-        if ((s.dp || 0) < cost) return;
-        s.dp           -= cost;
-        s[sk]           = lv + 1;
-        s.domainStatLv  = (s.domainStatLv || 0) + 1;
-        saveState(s);
-        render();
+    // DP input handler — Enter to convert DP → pts
+    DOMAIN_CATS.forEach(({ subs }) => {
+      subs.forEach(([sk]) => {
+        const input = document.getElementById(`sub-${sk}-input`);
+        if (!input) return;
+        input.addEventListener('keydown', e => {
+          if (e.key !== 'Enter') return;
+          const s       = loadState();
+          const current = s[sk] || 0;
+          if (current >= SUB_MAX) return;
+
+          const dpAmount = Math.floor(Math.abs(parseInt(input.value, 10) || 0));
+          if (dpAmount <= 0) return;
+
+          // How many pts can we buy?
+          const maxAffordable = Math.floor((s.dp || 0) / SUB_DP_COST);
+          if (maxAffordable <= 0) return;
+
+          const requested = Math.floor(dpAmount / SUB_DP_COST);
+          const pts       = Math.min(requested, maxAffordable, SUB_MAX - current);
+          if (pts <= 0) return;
+
+          const dpSpent = pts * SUB_DP_COST;
+          s.dp  -= dpSpent;
+          s[sk]  = current + pts;
+          input.value = '';
+
+          saveState(s);
+          render();
+        });
       });
     });
 
-    function toggleDomain() {
-      const body = document.getElementById('body-domain');
-      const chev = document.getElementById('chev-domain');
+    // Collapse toggle
+    function toggleDomain(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
       body.classList.toggle('open');
       chev.classList.toggle('open', body.classList.contains('open'));
     }
